@@ -1,0 +1,9 @@
+---
+import ContactLinks from '../components/contact/ContactLinks.astro';
+import { pages } from '../content/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.contact.title} description={pages.contact.description}>
+  <ContactLinks />
+</BaseLayout>

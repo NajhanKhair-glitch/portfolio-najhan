@@ -1,0 +1,10 @@
+---
+import HomePage from '../components/home/HomePage.astro';
+import { pages } from '../content/navigation';
+import { site } from '../content/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.home.title} description={site.description}>
+  <HomePage />
+</BaseLayout>

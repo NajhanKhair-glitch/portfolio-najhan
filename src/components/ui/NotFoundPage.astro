@@ -1,0 +1,55 @@
+---
+import { pages } from '../../content/navigation';
+import PrimaryButton from './PrimaryButton.astro';
+import SecondaryButton from './SecondaryButton.astro';
+import SectionLabel from './SectionLabel.astro';
+import TechnicalDivider from './TechnicalDivider.astro';
+---
+
+<section class="precision-container py-32">
+  <header class="precision-grid items-end gap-y-8" data-reveal>
+    <div class="col-span-4 md:col-span-7 lg:col-span-8">
+      <SectionLabel label={pages.notFound.eyebrow} index="404" coordinate="ROUTE NOT FOUND" />
+      <h1 class="editorial-title mt-8 text-[clamp(4rem,13vw,10rem)] text-[var(--color-ivory)]">
+        SIGNAL LOST
+      </h1>
+    </div>
+    <p class="col-span-4 text-lg leading-8 text-[var(--color-stone)] md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9">
+      The requested route is outside the current portfolio map. Use the primary routes below to return to the live system.
+    </p>
+  </header>
+
+  <TechnicalDivider label="Recovery Routes" coordinate="Home / Projects / Contact" class="mt-12" />
+
+  <div class="precision-grid gap-y-5">
+    <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-4" data-reveal>
+      <SectionLabel label="Home" index="01" coordinate="/" />
+      <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
+        Return to the main portfolio overview, hero, previews, and contact prompt.
+      </p>
+      <PrimaryButton href="/" icon="Home" class="mt-8 w-full">
+        Back Home
+      </PrimaryButton>
+    </article>
+
+    <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-4" data-reveal>
+      <SectionLabel label="Projects" index="02" coordinate="/projects" />
+      <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
+        Open the project index and DevCon 2024 Ticket Selling System case study.
+      </p>
+      <SecondaryButton href="/projects" icon="PanelsTopLeft" class="mt-8 w-full">
+        View Projects
+      </SecondaryButton>
+    </article>
+
+    <article class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-4" data-reveal>
+      <SectionLabel label="Contact" index="03" coordinate="/contact" />
+      <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
+        Move directly to the public email, LinkedIn, resume, and mailto contact options.
+      </p>
+      <SecondaryButton href="/contact" icon="Mail" class="mt-8 w-full">
+        Contact Najhan
+      </SecondaryButton>
+    </article>
+  </div>
+</section>

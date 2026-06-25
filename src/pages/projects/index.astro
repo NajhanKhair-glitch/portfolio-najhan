@@ -1,0 +1,9 @@
+---
+import ProjectList from '../../components/project/ProjectList.astro';
+import { pages } from '../../content/navigation';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.projects.title} description={pages.projects.description}>
+  <ProjectList />
+</BaseLayout>

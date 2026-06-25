@@ -1,0 +1,11 @@
+---
+import SiteHeader from '../layout/SiteHeader.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<SiteHeader currentPath={currentPath} />

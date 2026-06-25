@@ -1,0 +1,21 @@
+---
+import { existsSync } from 'node:fs';
+import ResumePage from '../components/resume/ResumePage.astro';
+import { experience } from '../content/experience';
+import { pages } from '../content/navigation';
+import { featuredProjects } from '../content/projects';
+import { skillCategories } from '../content/skills';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const resumeExists = existsSync(new URL('../../public/documents/resume-najhan.pdf', import.meta.url));
+const featuredProject = featuredProjects[0];
+---
+
+<BaseLayout title={pages.resume.title} description={pages.resume.description}>
+  <ResumePage
+    resumeExists={resumeExists}
+    featuredProject={featuredProject}
+    skillCategories={skillCategories}
+    experience={experience}
+  />
+</BaseLayout>

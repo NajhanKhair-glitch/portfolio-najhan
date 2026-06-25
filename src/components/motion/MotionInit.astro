@@ -1,0 +1,17 @@
+<script>
+  const loadMotionModules = () => {
+    void import('../../scripts/motion');
+  };
+
+  const scheduleMotionModules = () => {
+    window.requestAnimationFrame(() => {
+      window.setTimeout(loadMotionModules, 80);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleMotionModules, { once: true });
+  } else {
+    scheduleMotionModules();
+  }
+</script>

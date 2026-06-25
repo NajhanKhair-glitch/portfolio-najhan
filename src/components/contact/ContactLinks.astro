@@ -1,0 +1,194 @@
+---
+import { pages } from '../../content/navigation';
+import { contactPage, profile, site } from '../../content/site';
+import Icon from '../ui/Icon.astro';
+import PrimaryButton from '../ui/PrimaryButton.astro';
+import SecondaryButton from '../ui/SecondaryButton.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import TechnicalDivider from '../ui/TechnicalDivider.astro';
+
+const email = profile.contact.email.label;
+const linkedIn = profile.contact.linkedIn.href;
+---
+
+<section class="precision-container py-32">
+  <header class="grid gap-8" data-reveal>
+    <SectionLabel label={pages.contact.eyebrow} index="08" coordinate="PUBLIC CONTACT" />
+    <div class="precision-grid items-end gap-y-8">
+      <h1 class="editorial-title col-span-4 text-[clamp(3.4rem,11vw,9rem)] text-[var(--color-ivory)] md:col-span-7 lg:col-span-8">
+        {contactPage.titleLines.map((line) => <span class="block">{line}</span>)}
+      </h1>
+      <p class="col-span-4 max-w-xl text-lg leading-8 text-[var(--color-stone)] md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9">
+        {contactPage.text}
+      </p>
+    </div>
+  </header>
+
+  <TechnicalDivider label="Contact Channels" coordinate="Email / LinkedIn / Resume" class="mt-12" />
+
+  <div class="precision-grid gap-y-5">
+    <aside class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-5" data-reveal>
+      <SectionLabel label="Direct channels" index="01" coordinate={profile.location} />
+      <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
+        Use the verified public contact channels below for internship opportunities, collaboration discussions, or project conversations.
+      </p>
+
+      <div class="mt-8 grid gap-3">
+        <PrimaryButton href={profile.contact.email.href} icon="Mail" class="w-full">
+          Email Me
+        </PrimaryButton>
+
+        <button
+          type="button"
+          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] px-5 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-ivory)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
+          data-copy-email={email}
+          data-magnetic
+        >
+          Copy Email
+          <Icon name="Copy" size={16} strokeWidth={2} class="transition-transform duration-300 group-hover:scale-110" />
+        </button>
+        <p class="min-h-5 text-xs uppercase tracking-[0.16em] text-[var(--color-lime)]" aria-live="polite" data-copy-email-status></p>
+
+        <SecondaryButton href={linkedIn} icon="ExternalLink" target="_blank" rel="noreferrer" class="w-full">
+          LinkedIn
+        </SecondaryButton>
+
+        <SecondaryButton href={site.resumePath} icon="Download" class="w-full">
+          Download Resume
+        </SecondaryButton>
+      </div>
+    </aside>
+
+    <article class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-7" data-reveal>
+      <SectionLabel label="Optional mailto form" index="02" coordinate="No backend storage" />
+      <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
+        This form opens your email client with the message prepared. No phone number, home address, or referee information is collected here.
+      </p>
+
+      <form
+        class="mt-8 grid gap-5"
+        action={profile.contact.email.href}
+        method="post"
+        enctype="text/plain"
+        novalidate
+        data-mailto-form
+      >
+        <div class="grid gap-2">
+          <label class="coordinate-label" for="contact-name">Your name</label>
+          <input
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            id="contact-name"
+            name="name"
+            autocomplete="name"
+            placeholder="Name"
+          />
+        </div>
+
+        <div class="grid gap-2">
+          <label class="coordinate-label" for="contact-email">Your email</label>
+          <input
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="email@example.com"
+          />
+        </div>
+
+        <div class="grid gap-2">
+          <label class="coordinate-label" for="contact-subject">Subject</label>
+          <input
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            id="contact-subject"
+            name="subject"
+            placeholder="Internship opportunity"
+          />
+        </div>
+
+        <div class="grid gap-2">
+          <label class="coordinate-label" for="contact-message">Message</label>
+          <textarea
+            class="min-h-36 resize-y border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 py-3 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            id="contact-message"
+            name="message"
+            aria-describedby="contact-form-status"
+            placeholder="Write a short message..."
+          ></textarea>
+        </div>
+
+        <p
+          id="contact-form-status"
+          class="min-h-5 text-sm leading-6 text-[var(--color-lime)]"
+          aria-live="polite"
+          data-mailto-status
+        ></p>
+
+        <button
+          type="submit"
+          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] bg-[var(--color-lime)] px-5 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-obsidian)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_2rem_color-mix(in_srgb,var(--color-lime)_34%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
+          data-magnetic
+        >
+          Prepare Email
+          <Icon name="Send" size={16} strokeWidth={2} class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </button>
+      </form>
+    </article>
+  </div>
+</section>
+
+<script>
+  const copyButton = document.querySelector('[data-copy-email]');
+  const copyStatus = document.querySelector('[data-copy-email-status]');
+
+  copyButton?.addEventListener('click', async () => {
+    const emailAddress = copyButton.getAttribute('data-copy-email') ?? '';
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      if (copyStatus) {
+        copyStatus.textContent = 'Email copied.';
+      }
+    } catch {
+      if (copyStatus) {
+        copyStatus.textContent = emailAddress;
+      }
+    }
+  });
+
+  const mailtoForm = document.querySelector('[data-mailto-form]');
+  const mailtoStatus = document.querySelector('[data-mailto-status]');
+
+  mailtoForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!(event.currentTarget instanceof HTMLFormElement)) {
+      return;
+    }
+
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const senderEmail = String(data.get('email') ?? '').trim();
+    const subject = String(data.get('subject') ?? 'Portfolio contact').trim() || 'Portfolio contact';
+    const message = String(data.get('message') ?? '').trim();
+    const recipient = event.currentTarget.getAttribute('action')?.replace('mailto:', '') ?? '';
+
+    if (!message) {
+      if (mailtoStatus) {
+        mailtoStatus.textContent = 'Please add a short message before preparing the email.';
+      }
+      event.currentTarget.querySelector<HTMLTextAreaElement>('[name="message"]')?.focus();
+      return;
+    }
+
+    if (mailtoStatus) {
+      mailtoStatus.textContent = 'Opening your email client.';
+    }
+
+    const body = [`Name: ${name || 'Not provided'}`, `Email: ${senderEmail || 'Not provided'}`, '', message]
+      .join('\n')
+      .trim();
+
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

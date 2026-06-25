@@ -1,0 +1,9 @@
+---
+import ProfileSummary from '../components/ui/ProfileSummary.astro';
+import { pages } from '../content/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.about.title} description={pages.about.description}>
+  <ProfileSummary />
+</BaseLayout>

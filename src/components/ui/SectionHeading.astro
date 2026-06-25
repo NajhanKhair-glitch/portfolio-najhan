@@ -1,0 +1,30 @@
+---
+import SectionLabel from './SectionLabel.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string | undefined;
+  lede?: string | undefined;
+  index?: string | undefined;
+  coordinate?: string | undefined;
+  class?: string;
+}
+
+const { title, eyebrow, lede, index, coordinate, class: className = '' } = Astro.props;
+---
+
+<header class:list={['grid gap-6', className]} data-reveal>
+  {eyebrow && <SectionLabel label={eyebrow} index={index} coordinate={coordinate} />}
+  <div class="precision-grid items-end gap-y-6">
+    <h1 class="editorial-title col-span-4 text-[clamp(3rem,10vw,8.5rem)] text-[var(--color-ivory)] md:col-span-6 lg:col-span-8">
+      {title}
+    </h1>
+    {
+      lede && (
+        <p class="col-span-4 max-w-xl text-base leading-7 text-[var(--color-muted)] md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9">
+          {lede}
+        </p>
+      )
+    }
+  </div>
+</header>

@@ -1,0 +1,20 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import TechnicalDivider from './TechnicalDivider.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  note?: string;
+}
+
+const { eyebrow, title, note = 'Content placeholder for the next implementation phase.' } = Astro.props;
+---
+
+<section class="precision-container py-32">
+  <SectionHeading eyebrow={eyebrow} index="00" title={title} lede={note} coordinate="SYSTEM PAGE" />
+  <TechnicalDivider label="Route Frame" coordinate="Static Output" class="mt-12" />
+  <div class="technical-card p-6" data-reveal>
+    <slot />
+  </div>
+</section>

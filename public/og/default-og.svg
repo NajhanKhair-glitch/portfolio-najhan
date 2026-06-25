@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Personal Portfolio</title>
+  <desc id="desc">Open graph placeholder for the personal portfolio website.</desc>
+  <rect width="1200" height="630" fill="#111827" />
+  <rect x="72" y="72" width="1056" height="486" fill="none" stroke="#8fd5c2" stroke-width="2" />
+  <text x="96" y="300" fill="#f7f8f3" font-family="Arial, sans-serif" font-size="52" font-weight="700">Personal Portfolio</text>
+  <text x="96" y="366" fill="#b6c1b2" font-family="Arial, sans-serif" font-size="28">Open graph placeholder</text>
+</svg>

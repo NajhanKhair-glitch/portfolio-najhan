@@ -1,0 +1,61 @@
+---
+import * as icons from 'lucide';
+import type { IconNode, SVGProps } from 'lucide';
+
+interface Props {
+  name: string;
+  size?: number;
+  strokeWidth?: number;
+  label?: string;
+  class?: string;
+}
+
+const {
+  name,
+  size = 20,
+  strokeWidth = 2,
+  label,
+  class: className = '',
+} = Astro.props;
+
+const iconNode = icons[name as keyof typeof icons];
+
+if (!Array.isArray(iconNode)) {
+  throw new Error(`Lucide icon "${name}" was not found.`);
+}
+
+const escapeAttribute = (value: unknown) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+const toKebabCase = (value: string) => value.replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`);
+
+const serializeAttributes = (attrs: SVGProps) =>
+  Object.entries(attrs)
+    .map(([key, value]) => `${toKebabCase(key)}="${escapeAttribute(value)}"`)
+    .join(' ');
+
+const iconMarkup = (iconNode as IconNode)
+  .map(([tag, attrs]) => `<${tag} ${serializeAttributes(attrs)}></${tag}>`)
+  .join('');
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['lucide', className]}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={iconMarkup}
+/>

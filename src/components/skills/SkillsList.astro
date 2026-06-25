@@ -1,0 +1,176 @@
+---
+import { pages } from '../../content/navigation';
+import { getSkillLevelLabel, skillCategories, skillLevelRanges } from '../../content/skills';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TechnicalDivider from '../ui/TechnicalDivider.astro';
+
+const matrixCells = Array.from({ length: 10 }, (_, index) => index + 1);
+---
+
+<section class="precision-container py-32 skills-system-surface">
+  <SectionHeading
+    eyebrow={pages.skills.eyebrow}
+    index="04"
+    title="TECHNICAL GROWTH INDEX"
+    lede="Self-assessed technical growth based on hands-on learning, academic projects, and current development focus."
+    coordinate="CAPABILITY MAP"
+  />
+
+  <div class="mt-10 grid gap-5 lg:grid-cols-[1fr_auto]" data-reveal="up">
+    <p class="max-w-3xl border-l border-[var(--color-lime)] pl-4 text-sm leading-7 text-[var(--color-muted)]">
+      Growth indicators are regularly updated as projects and learning progress evolve.
+    </p>
+    <div class="flex flex-wrap gap-2 lg:justify-end" aria-label="Growth indicator labels">
+      {
+        skillLevelRanges.map((range) => (
+          <span class="border border-[var(--color-border)] px-3 py-2 text-xs text-[var(--color-stone)]">
+            {range.min}-{range.max}: {range.label}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <TechnicalDivider label="Display Controls" coordinate={`${skillCategories.length} Categories`} class="mt-12" />
+
+  <div class="grid gap-5" data-skill-system>
+    <div class="technical-card grid gap-5 p-4 md:p-5" data-reveal="up">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p class="coordinate-label text-[var(--color-lime)]">Category Filters</p>
+          <div class="mt-3 flex flex-wrap gap-2" aria-label="Filter skill category">
+            <button class="skill-filter is-active" type="button" data-skill-filter="all" aria-pressed="true">
+              All
+            </button>
+            {
+              skillCategories.map((category) => (
+                <button
+                  class="skill-filter"
+                  type="button"
+                  data-skill-filter={category.id}
+                  aria-pressed="false"
+                >
+                  {category.title}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="coordinate-label text-[var(--color-lime)] lg:text-right">Display Mode</p>
+          <div class="mt-3 flex flex-wrap gap-2 lg:justify-end" aria-label="Switch skill display mode">
+            <button class="skill-filter is-active" type="button" data-skill-view-trigger="progress" aria-pressed="true">
+              Progress View
+            </button>
+            <button class="skill-filter" type="button" data-skill-view-trigger="matrix" aria-pressed="false">
+              Skill Matrix View
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-view" data-skill-view-panel="progress">
+      <div class="grid gap-6">
+        {
+          skillCategories.map((category, categoryIndex) => (
+            <section class="technical-card p-5 md:p-7" data-skill-category={category.id} data-reveal="up">
+              <div class="precision-grid gap-y-6">
+                <div class="col-span-4 md:col-span-8 lg:col-span-3">
+                  <p class="mono-label text-xs text-[var(--color-lime)]">
+                    C-{String(categoryIndex + 1).padStart(2, '0')}
+                  </p>
+                  <h2 class="mt-5 text-3xl font-semibold leading-tight text-[var(--color-ivory)]">
+                    {category.title}
+                  </h2>
+                  <p class="mt-4 text-sm leading-7 text-[var(--color-muted)]">{category.description}</p>
+                </div>
+
+                <div class="col-span-4 grid gap-6 md:col-span-8 lg:col-span-9">
+                  {category.skills.map((skill) => (
+                    <article class="skill-progress" data-skill-item>
+                      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                        <div>
+                          <p class="text-xl font-semibold text-[var(--color-ivory)]">{skill.name}</p>
+                          <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">{skill.evidence}</p>
+                        </div>
+                        <div class="flex items-center gap-3 md:justify-end">
+                          <span class="coordinate-label text-[var(--color-lime)]">{getSkillLevelLabel(skill.value)}</span>
+                          <span class="text-2xl font-semibold text-[var(--color-ivory)]">
+                            <span data-skill-count data-skill-target={skill.value}>{skill.value}</span>%
+                          </span>
+                        </div>
+                      </div>
+                      <div
+                        class="skill-progress__track mt-4"
+                        role="progressbar"
+                        aria-label={`${skill.name} growth indicator`}
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow={skill.value}
+                      >
+                        <span
+                          class="skill-progress__fill"
+                          style={`--skill-value: ${skill.value}%`}
+                          data-skill-progress
+                          data-skill-target={skill.value}
+                        ></span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="skill-view" data-skill-view-panel="matrix" hidden>
+      <div class="precision-grid gap-y-5">
+        {
+          skillCategories.map((category, categoryIndex) => (
+            <section
+              class="technical-card col-span-4 p-5 md:col-span-4 lg:col-span-6"
+              data-skill-category={category.id}
+              data-reveal="up"
+            >
+              <p class="mono-label text-xs text-[var(--color-lime)]">
+                M-{String(categoryIndex + 1).padStart(2, '0')}
+              </p>
+              <h2 class="mt-5 text-2xl font-semibold text-[var(--color-ivory)]">{category.title}</h2>
+              <div class="mt-6 grid gap-4">
+                {category.skills.map((skill) => {
+                  const filledCells = Math.round(skill.value / 10);
+
+                  return (
+                    <article class="skill-matrix-row">
+                      <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold text-[var(--color-ivory)]">{skill.name}</p>
+                        <p class="coordinate-label mt-1">{getSkillLevelLabel(skill.value)}</p>
+                      </div>
+                      <div
+                        class="skill-matrix-row__cells"
+                        role="progressbar"
+                        aria-label={`${skill.name} matrix growth indicator`}
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow={skill.value}
+                      >
+                        {matrixCells.map((cell) => (
+                          <span class:list={['skill-matrix-cell', cell <= filledCells && 'is-filled']} />
+                        ))}
+                      </div>
+                      <p class="text-right text-sm font-semibold text-[var(--color-stone)]">{skill.value}%</p>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

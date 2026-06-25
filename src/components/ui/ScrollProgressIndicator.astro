@@ -1,0 +1,21 @@
+<div class="scroll-progress" aria-hidden="true">
+  <span class="scroll-progress__bar" data-scroll-progress-bar></span>
+</div>
+
+<script>
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress-bar]');
+
+  const updateProgress = () => {
+    if (!progressBar) {
+      return;
+    }
+
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable <= 0 ? 0 : window.scrollY / scrollable;
+    progressBar.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
+  };
+
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+</script>

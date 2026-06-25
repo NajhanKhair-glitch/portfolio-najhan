@@ -1,0 +1,23 @@
+{
+  "name": "Ahmad Najhan bin Khairman Portfolio",
+  "short_name": "Najhan",
+  "description": "Portfolio website for Ahmad Najhan bin Khairman, Computer Science Student, Web Developer, and Digital Product Builder.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "16x16 32x32",
+      "type": "image/x-icon"
+    }
+  ]
+}

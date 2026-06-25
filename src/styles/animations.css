@@ -1,0 +1,112 @@
+.motion-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.motion-enabled [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-enabled [data-mask-reveal] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.001;
+}
+
+.motion-enabled [data-mask-reveal].is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.motion-enabled [data-heading-mask] .hero-title__line > span {
+  transform: translateY(112%);
+}
+
+.motion-enabled [data-heading-mask].is-visible .hero-title__line > span {
+  transform: translateY(0);
+}
+
+.motion-enabled [data-title-mask] > span {
+  transform: translateY(112%);
+}
+
+.motion-enabled [data-title-mask].is-visible > span {
+  transform: translateY(0);
+}
+
+.motion-enabled [data-stagger] > *,
+.motion-enabled [data-reveal-group] > * {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.motion-enabled .hero-signal-line {
+  transform: scaleX(0);
+}
+
+@keyframes precision-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-scan {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(270%);
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scaleX(0.62);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .motion-enabled [data-reveal],
+  .motion-enabled [data-mask-reveal],
+  .motion-enabled [data-heading-mask] .hero-title__line > span,
+  .motion-enabled [data-title-mask] > span,
+  .motion-enabled [data-stagger] > *,
+  .motion-enabled [data-reveal-group] > * {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

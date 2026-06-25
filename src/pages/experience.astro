@@ -1,0 +1,9 @@
+---
+import ExperienceList from '../components/experience/ExperienceList.astro';
+import { pages } from '../content/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.experience.title} description={pages.experience.description}>
+  <ExperienceList />
+</BaseLayout>

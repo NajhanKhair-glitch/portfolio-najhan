@@ -1,0 +1,124 @@
+---
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import MotionInit from '../components/motion/MotionInit.astro';
+import ScrollProgressIndicator from '../components/ui/ScrollProgressIndicator.astro';
+import { profile, site } from '../content/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  canonicalPath = Astro.url.pathname,
+  noIndex = false,
+} = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonicalUrl = new URL(canonicalPath, site.url);
+const ogImageUrl = new URL(site.ogImage, site.url);
+const profileImageUrl = new URL(site.profileImage, site.url);
+const jsonLd = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.professionalTitle,
+    url: site.url,
+    email: profile.contact.email.label,
+    image: profileImageUrl.href,
+    sameAs: [profile.contact.linkedIn.href],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    inLanguage: site.locale,
+  },
+]).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${site.name} portfolio preview`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={`${site.name} portfolio preview`} />
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+
+      const isReducedMotionOverride =
+        location.hostname === 'localhost' && new URLSearchParams(location.search).get('motion') === 'reduce';
+
+      if (isReducedMotionOverride || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduced-motion');
+      } else {
+        document.documentElement.classList.add('is-loading', 'motion-enabled');
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-loader" aria-hidden="true" data-page-loader>
+      <div class="page-loader__frame">
+        <p class="page-loader__mono">AN</p>
+        <span class="page-loader__line">
+          <span data-loader-line></span>
+        </span>
+        <p class="page-loader__coord">MY / 03.60 / UI</p>
+      </div>
+    </div>
+    <div class="page-transition" aria-hidden="true" hidden data-page-transition>
+      <span></span>
+    </div>
+    <ScrollProgressIndicator />
+    <div id="cursor-root" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <main id="main-content" class="site-main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <MotionInit />
+    <script is:inline>
+      window.addEventListener(
+        'load',
+        () => {
+          window.setTimeout(() => {
+            document.documentElement.classList.remove('is-loading');
+          }, 1800);
+        },
+        { once: true },
+      );
+    </script>
+  </body>
+</html>

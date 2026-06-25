@@ -1,0 +1,9 @@
+---
+import SkillsList from '../components/skills/SkillsList.astro';
+import { pages } from '../content/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.skills.title} description={pages.skills.description}>
+  <SkillsList />
+</BaseLayout>

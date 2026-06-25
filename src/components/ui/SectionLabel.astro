@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  index?: string | undefined;
+  coordinate?: string | undefined;
+  class?: string;
+}
+
+const { label, index = '00', coordinate = 'MY / TAPAH', class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex items-center gap-3 text-[var(--color-lime)]', className]}>
+  <span class="mono-label text-[0.68rem]">{index}</span>
+  <span class="h-px w-10 bg-[var(--color-lime)]"></span>
+  <span class="mono-label text-[0.68rem]">{label}</span>
+  <span class="coordinate-label ml-auto hidden sm:inline">{coordinate}</span>
+</div>

@@ -1,0 +1,41 @@
+---
+import { navigationItems } from '../../content/navigation';
+import { site } from '../../content/site';
+import PremiumLink from '../ui/PremiumLink.astro';
+import TechnicalDivider from '../ui/TechnicalDivider.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer border-t border-[var(--color-border)]">
+  <div class="precision-container py-12">
+    <TechnicalDivider label="End Frame" coordinate="SSG / Cloudflare" class="pt-0" />
+    <div class="precision-grid gap-y-10 py-8">
+      <div class="col-span-4 md:col-span-4 lg:col-span-5">
+        <p class="coordinate-label text-[var(--color-lime)]">Precision Motion Portfolio</p>
+        <p class="mt-4 max-w-xl text-3xl font-semibold leading-tight text-[var(--color-ivory)]">
+          {site.name}
+        </p>
+      </div>
+      <nav
+        class="col-span-4 grid grid-cols-2 gap-3 text-sm text-[var(--color-muted)] md:col-span-4 lg:col-span-3 lg:col-start-7"
+        aria-label="Footer navigation"
+      >
+        {
+          navigationItems.map((item) => (
+            <a class="transition-colors hover:text-[var(--color-lime)]" href={item.href}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="col-span-4 lg:col-span-2 lg:col-start-11">
+        <PremiumLink href={site.resumePath} icon="Download">Resume</PremiumLink>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.name}</p>
+      <p class="mono-label">Static / TypeScript / Astro</p>
+    </div>
+  </div>
+</footer>

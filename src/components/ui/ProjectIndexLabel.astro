@@ -1,0 +1,15 @@
+---
+interface Props {
+  index: number;
+  status: string;
+}
+
+const { index, status } = Astro.props;
+const paddedIndex = String(index + 1).padStart(2, '0');
+---
+
+<div class="flex items-center gap-3" data-project-index>
+  <span class="mono-label text-xs text-[var(--color-lime)]">P-{paddedIndex}</span>
+  <span class="h-px w-8 bg-[var(--color-lime)]"></span>
+  <span class="mono-label text-xs text-[var(--color-muted)]">{status}</span>
+</div>

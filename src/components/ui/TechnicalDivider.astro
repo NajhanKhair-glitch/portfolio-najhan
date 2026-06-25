@@ -1,0 +1,15 @@
+---
+interface Props {
+  label?: string;
+  coordinate?: string;
+  class?: string;
+}
+
+const { label = 'Precision / Motion', coordinate = 'GRID 12', class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex items-center gap-4 py-6', className]} aria-hidden="true">
+  <span class="coordinate-label">{label}</span>
+  <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+  <span class="coordinate-label">{coordinate}</span>
+</div>

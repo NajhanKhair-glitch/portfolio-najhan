@@ -1,0 +1,9 @@
+---
+import NotFoundPage from '../components/ui/NotFoundPage.astro';
+import { pages } from '../content/navigation';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pages.notFound.title} description={pages.notFound.description} noIndex>
+  <NotFoundPage />
+</BaseLayout>

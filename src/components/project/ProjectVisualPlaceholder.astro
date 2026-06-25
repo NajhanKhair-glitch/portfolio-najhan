@@ -1,0 +1,27 @@
+---
+interface Props {
+  label: string;
+  index?: string;
+  class?: string;
+}
+
+const { label, index = '00', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['project-visual-placeholder', className]}
+  aria-label={label}
+  role="img"
+  data-project-visual
+  data-parallax="slow"
+>
+  <span class="project-visual-placeholder__layer" data-project-visual-layer>
+    <span class="project-visual-placeholder__grid" aria-hidden="true"></span>
+    <span class="project-visual-placeholder__line project-visual-placeholder__line--one" aria-hidden="true"></span>
+    <span class="project-visual-placeholder__line project-visual-placeholder__line--two" aria-hidden="true"></span>
+    <span class="project-visual-placeholder__node project-visual-placeholder__node--one" aria-hidden="true"></span>
+    <span class="project-visual-placeholder__node project-visual-placeholder__node--two" aria-hidden="true"></span>
+  </span>
+  <span class="coordinate-label project-visual-placeholder__index" aria-hidden="true">PX-{index}</span>
+  <span class="project-visual-placeholder__label" aria-hidden="true">{label}</span>
+</div>

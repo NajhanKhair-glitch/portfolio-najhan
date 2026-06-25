@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon?: string;
+  target?: string | undefined;
+  rel?: string | undefined;
+  class?: string;
+}
+
+const { href, icon = 'ArrowUpRight', target, rel, class: className = '' } = Astro.props;
+const relValue = rel ?? (target === '_blank' ? 'noreferrer' : undefined);
+---
+
+<a
+  class:list={[
+    'group inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-ivory)] underline decoration-[var(--color-lime)] decoration-1 underline-offset-8 transition-colors hover:text-[var(--color-lime)]',
+    className,
+  ]}
+  href={href}
+  target={target}
+  rel={relValue}
+  data-magnetic
+>
+  <span data-magnetic-label><slot /></span>
+  <Icon
+    name={icon}
+    size={15}
+    strokeWidth={2}
+    class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+  />
+</a>

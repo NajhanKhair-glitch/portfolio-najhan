@@ -1,0 +1,60 @@
+---
+import { pages } from '../../content/navigation';
+import { profile, site } from '../../content/site';
+import ImageMaskReveal from './ImageMaskReveal.astro';
+import PrimaryButton from './PrimaryButton.astro';
+import SecondaryButton from './SecondaryButton.astro';
+import SectionLabel from './SectionLabel.astro';
+import TechnicalDivider from './TechnicalDivider.astro';
+---
+
+<section class="precision-container min-h-svh pt-32 md:pt-36 lg:pt-40">
+  <div class="precision-grid gap-y-10">
+    <div class="col-span-4 md:col-span-8 lg:col-span-8" data-reveal>
+      <SectionLabel label={pages.home.eyebrow} index="01" coordinate="MY / INTERNSHIP READY" />
+      <h1 class="editorial-title mt-8 max-w-5xl text-[clamp(4.2rem,12vw,12rem)] text-[var(--color-ivory)]">
+        {profile.name}
+      </h1>
+      <p class="mt-8 max-w-3xl text-xl leading-8 text-[var(--color-stone)] md:text-2xl md:leading-9">
+        {profile.professionalTitle}
+      </p>
+    </div>
+
+    <div class="col-span-4 md:col-span-5 lg:col-span-4 lg:col-start-9 lg:row-start-1">
+      <ImageMaskReveal
+        src={profile.image.src}
+        alt={profile.image.alt}
+        caption="Profile image / editorial frame"
+        class="lg:mt-10"
+      />
+    </div>
+
+    <div class="col-span-4 md:col-span-8 lg:col-span-12">
+      <TechnicalDivider label="Academic Telemetry" coordinate={`CGPA / ${profile.education.cgpa}`} />
+    </div>
+
+    <div class="col-span-4 grid gap-4 md:col-span-8 md:grid-cols-4 lg:col-span-8" data-reveal>
+      <div class="border-l border-[var(--color-border-strong)] pl-4">
+        <p class="coordinate-label">Institution</p>
+        <p class="mt-2 text-sm leading-6 text-[var(--color-stone)]">{profile.education.institution}</p>
+      </div>
+      <div class="border-l border-[var(--color-border-strong)] pl-4">
+        <p class="coordinate-label">Programme</p>
+        <p class="mt-2 text-sm leading-6 text-[var(--color-stone)]">{profile.education.programme}</p>
+      </div>
+      <div class="border-l border-[var(--color-border-strong)] pl-4">
+        <p class="coordinate-label">Study Period</p>
+        <p class="mt-2 text-sm leading-6 text-[var(--color-stone)]">{profile.education.studyPeriod}</p>
+      </div>
+      <div class="border-l border-[var(--color-lime)] pl-4">
+        <p class="coordinate-label text-[var(--color-lime)]">CGPA</p>
+        <p class="mt-2 text-2xl font-semibold text-[var(--color-ivory)]">{profile.education.cgpa}</p>
+      </div>
+    </div>
+
+    <div class="col-span-4 flex flex-col gap-3 md:col-span-8 md:flex-row lg:col-span-4 lg:col-start-9 lg:items-end lg:justify-end" data-reveal>
+      <PrimaryButton href={site.resumePath} download icon="Download">Resume</PrimaryButton>
+      <SecondaryButton href="/projects" icon="ArrowRight">Projects</SecondaryButton>
+    </div>
+  </div>
+</section>

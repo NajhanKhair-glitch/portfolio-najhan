@@ -1,0 +1,200 @@
+---
+import type { Project } from '../../content/projects';
+import PremiumLink from '../ui/PremiumLink.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import TechnicalDivider from '../ui/TechnicalDivider.astro';
+import ProjectVisualPlaceholder from './ProjectVisualPlaceholder.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const caseStudy = project.caseStudy;
+---
+
+<article class="project-detail">
+  <section class="precision-container min-h-svh pt-32 md:pt-36 lg:pt-40" data-hero-system>
+    <div class="precision-grid gap-y-10">
+      <div class="col-span-4 md:col-span-8 lg:col-span-8">
+        <SectionLabel label={project.status} index="01" coordinate={project.category} />
+        <h1
+          class="hero-title mt-8 max-w-6xl text-[clamp(3.6rem,10vw,9.5rem)] text-[var(--color-ivory)]"
+          aria-label={project.detailTitleLines.join(' ')}
+          data-heading-mask
+        >
+          {
+            project.detailTitleLines.map((line) => (
+              <span class="hero-title__line">
+                <span>{line}</span>
+              </span>
+            ))
+          }
+        </h1>
+        <div class="hero-signal-line mt-7" data-signal-line aria-hidden="true"></div>
+      </div>
+
+      <div class="col-span-4 md:col-span-6 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-end">
+        <ProjectVisualPlaceholder label={project.visualLabel} index="01" />
+      </div>
+
+      <div class="col-span-4 md:col-span-8 lg:col-span-7" data-reveal="up">
+        <p class="text-xl leading-9 text-[var(--color-stone)]">
+          {caseStudy?.opening ?? project.summary}
+        </p>
+      </div>
+
+      <div class="col-span-4 md:col-span-8 lg:col-span-4 lg:col-start-9" data-reveal="right">
+        <div class="technical-card p-5">
+          <p class="coordinate-label text-[var(--color-lime)]">Project Result</p>
+          <p class="mt-5 text-2xl font-semibold text-[var(--color-ivory)]">
+            {project.result ?? project.status}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {project.stack.map((item) => (
+              <span class="border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-stone)]">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    caseStudy ? (
+      <>
+        <section class="precision-container py-20">
+          <TechnicalDivider label="Case Study Sequence" coordinate="Pinned / Desktop" />
+        </section>
+
+        <section class="case-sequence" data-horizontal-sequence data-cursor-drag>
+          <div class="case-sequence__viewport" data-horizontal-viewport>
+            <div class="case-sequence__track" data-horizontal-track>
+              {caseStudy.sequence.map((item, index) => (
+                <article class="case-sequence__panel technical-card" data-story-panel data-reveal="up">
+                  <div class="case-sequence__visual" data-story-visual aria-hidden="true">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div data-story-body>
+                    <p class="mono-label text-xs text-[var(--color-lime)]">{item.label}</p>
+                    <h2 class="mt-6 text-5xl font-semibold text-[var(--color-ivory)]">{item.title}</h2>
+                    <p class="mt-6 max-w-md text-base leading-8 text-[var(--color-muted)]">{item.body}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="precision-container py-24">
+          <div class="grid gap-5">
+            {caseStudy.sections.map((section, index) => (
+              <article class="technical-card p-6 md:p-8" data-reveal="up">
+                <div class="precision-grid gap-y-6">
+                  <div class="col-span-4 md:col-span-2 lg:col-span-2">
+                    <p class="mono-label text-xs text-[var(--color-lime)]">
+                      {String(index + 1).padStart(2, '0')}
+                    </p>
+                  </div>
+                  <div class="col-span-4 md:col-span-6 lg:col-span-10">
+                    <h2 class="text-3xl font-semibold leading-tight text-[var(--color-ivory)] md:text-5xl" data-title-mask>
+                      <span>{section.title}</span>
+                    </h2>
+                    <div class="mt-6 grid gap-4 text-base leading-8 text-[var(--color-muted)]">
+                      {section.body.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="precision-container py-20">
+          <TechnicalDivider label="Screenshot Placeholders" coordinate="Interface Frames" />
+          <div class="precision-grid gap-y-5">
+            {caseStudy.screenshots.map((screenshot, index) => (
+              <article class="col-span-4 md:col-span-4 lg:col-span-4" data-reveal="up">
+                <ProjectVisualPlaceholder
+                  label={screenshot.title}
+                  index={String(index + 1).padStart(2, '0')}
+                />
+                <p class="mt-4 text-sm leading-6 text-[var(--color-muted)]">{screenshot.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="precision-container py-20">
+          <div class="precision-grid gap-y-5">
+            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+              <SectionLabel label="Challenges" index="15" coordinate="Constraints" />
+              <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
+                {caseStudy.challenges.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+              <SectionLabel label="Lessons Learned" index="16" coordinate="Learning" />
+              <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
+                {caseStudy.lessons.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+              <SectionLabel label="Team Collaboration" index="17" coordinate="Team" />
+              <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
+                {caseStudy.collaboration.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up" data-roadmap-section>
+              <SectionLabel label="Future Roadmap" index="19" coordinate="Next" />
+              <ul class="roadmap-motion-list mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]" data-roadmap-list>
+                {caseStudy.roadmap.map((item) => (
+                  <li data-roadmap-stage>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
+      </>
+    ) : (
+      <section class="precision-container py-24">
+        <div class="technical-card p-6 md:p-8" data-reveal="up">
+          <SectionLabel label="Project Brief" index="02" coordinate={project.status} />
+          <h2 class="mt-8 text-4xl font-semibold text-[var(--color-ivory)]">Future Project Card</h2>
+          <p class="mt-5 max-w-3xl text-base leading-8 text-[var(--color-muted)]">{project.summary}</p>
+          <ul class="mt-8 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
+            {project.scope.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="precision-container pb-28">
+    <div class="technical-card p-6 md:p-8" data-reveal="scale">
+      <div class="precision-grid gap-y-6">
+        <div class="col-span-4 md:col-span-6 lg:col-span-8">
+          <SectionLabel label="Project Index" index="99" coordinate="Return" />
+          <h2 class="mt-8 text-4xl font-semibold text-[var(--color-ivory)] md:text-6xl">
+            Review the full project system.
+          </h2>
+        </div>
+        <div class="col-span-4 md:col-span-2 lg:col-span-4 lg:self-end lg:text-right">
+          <PremiumLink href="/projects">Back to Projects</PremiumLink>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
