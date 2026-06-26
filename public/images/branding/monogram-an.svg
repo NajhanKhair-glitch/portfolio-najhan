@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <title>AN monogram</title>
+  <rect x="9" y="9" width="78" height="78" stroke="#D9D6CE" stroke-opacity=".34" />
+  <path d="M23 70L39 26H46L62 70H54L50 58H35L31 70H23ZM37 51H48L42.5 34L37 51Z" fill="#F4F2EC" />
+  <path d="M57 70V26H64L74 51V26H81V70H74L64 45V70H57Z" fill="#F4F2EC" />
+  <path d="M17 48H79" stroke="#C7FF2E" stroke-width="2" />
+</svg>

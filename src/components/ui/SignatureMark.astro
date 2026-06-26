@@ -1,0 +1,162 @@
+---
+interface Props {
+  variant?: 'dark' | 'light' | 'lime';
+  animated?: boolean;
+  showMonogram?: boolean;
+  className?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'light',
+  animated = false,
+  showMonogram = false,
+  className = '',
+  ariaLabel,
+} = Astro.props;
+
+const isDecorative = !ariaLabel;
+const signatureAssets = {
+  dark: '/images/branding/signature.svg',
+  light: '/images/branding/signature-white.svg',
+  lime: '/images/branding/signature-lime.svg',
+};
+const signatureAsset = signatureAssets[variant];
+---
+
+<span
+  class:list={[
+    'signature-mark',
+    `signature-mark--${variant}`,
+    showMonogram && 'signature-mark--with-monogram',
+    className,
+  ]}
+  data-signature={animated ? 'animated' : undefined}
+  role={isDecorative ? undefined : 'img'}
+  aria-label={ariaLabel}
+  aria-hidden={isDecorative ? 'true' : undefined}
+>
+  {
+    showMonogram && (
+      <img
+        class="signature-mark__monogram"
+        src="/images/branding/monogram-an.svg"
+        alt=""
+        aria-hidden="true"
+        width="48"
+        height="48"
+        loading="eager"
+        decoding="async"
+      />
+    )
+  }
+  <img
+    class="signature-mark__image"
+    src={signatureAsset}
+    alt=""
+    width="1280"
+    height="928"
+    loading="eager"
+    decoding="async"
+    data-signature-fill
+  />
+  <svg
+    class="signature-mark__draw"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1280 928"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      data-signature-path
+      d="M90 585 C130 552 190 522 276 492 C280 432 275 260 292 140"
+      stroke="currentColor"
+      stroke-width="18"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M314 812 C404 732 500 640 606 532 C740 396 875 292 994 112 C1022 70 1042 22 1046 18"
+      stroke="currentColor"
+      stroke-width="18"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M422 578 C419 470 419 292 425 162"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M430 430 C500 326 592 182 690 36"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M505 910 C535 760 555 615 574 397"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M591 522 C642 472 702 405 741 345"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M646 356 C702 342 780 318 846 308"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M759 562 C753 492 756 418 740 345"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M803 487 C828 420 858 330 920 122"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M927 436 C988 408 1058 360 1138 356"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M795 620 C800 540 866 464 958 420 C1054 374 1144 344 1160 350 C1173 414 1130 486 1089 523 C1038 570 960 610 866 634 C832 638 800 633 795 620"
+      stroke="currentColor"
+      stroke-width="17"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-path
+      d="M1092 51 C1098 44 1108 48 1102 56"
+      stroke="currentColor"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      data-signature-sweep
+      d="M314 812 C404 732 500 640 606 532 C740 396 875 292 994 112 C1022 70 1042 22 1046 18"
+      stroke="var(--color-lime)"
+      stroke-width="14"
+      stroke-linecap="round"
+      opacity="0"></path>
+  </svg>
+</span>

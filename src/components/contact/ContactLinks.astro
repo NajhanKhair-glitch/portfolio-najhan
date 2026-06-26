@@ -5,20 +5,25 @@ import Icon from '../ui/Icon.astro';
 import PrimaryButton from '../ui/PrimaryButton.astro';
 import SecondaryButton from '../ui/SecondaryButton.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
+import SignatureScrollReveal from '../ui/SignatureScrollReveal.astro';
 import TechnicalDivider from '../ui/TechnicalDivider.astro';
 
 const email = profile.contact.email.label;
 const linkedIn = profile.contact.linkedIn.href;
 ---
 
-<section class="precision-container py-32">
+<section class="signature-section precision-container py-32" data-signature-section>
   <header class="grid gap-8" data-reveal>
     <SectionLabel label={pages.contact.eyebrow} index="08" coordinate="PUBLIC CONTACT" />
     <div class="precision-grid items-end gap-y-8">
-      <h1 class="editorial-title col-span-4 text-[clamp(3.4rem,11vw,9rem)] text-[var(--color-ivory)] md:col-span-7 lg:col-span-8">
+      <h1
+        class="editorial-title col-span-4 text-[clamp(3.4rem,11vw,9rem)] text-[var(--color-ivory)] md:col-span-7 lg:col-span-8"
+      >
         {contactPage.titleLines.map((line) => <span class="block">{line}</span>)}
       </h1>
-      <p class="col-span-4 max-w-xl text-lg leading-8 text-[var(--color-stone)] md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9">
+      <p
+        class="col-span-4 max-w-xl text-lg leading-8 text-[var(--color-stone)] md:col-span-5 md:col-start-4 lg:col-span-4 lg:col-start-9"
+      >
         {contactPage.text}
       </p>
     </div>
@@ -30,7 +35,8 @@ const linkedIn = profile.contact.linkedIn.href;
     <aside class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-5" data-reveal>
       <SectionLabel label="Direct channels" index="01" coordinate={profile.location} />
       <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
-        Use the verified public contact channels below for internship opportunities, collaboration discussions, or project conversations.
+        Use the verified public contact channels below for internship opportunities, collaboration
+        discussions, or project conversations.
       </p>
 
       <div class="mt-8 grid gap-3">
@@ -40,16 +46,32 @@ const linkedIn = profile.contact.linkedIn.href;
 
         <button
           type="button"
-          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] px-5 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-ivory)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
+          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] px-5 text-sm font-semibold tracking-[0.16em] text-[var(--color-ivory)] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
           data-copy-email={email}
           data-magnetic
         >
           Copy Email
-          <Icon name="Copy" size={16} strokeWidth={2} class="transition-transform duration-300 group-hover:scale-110" />
+          <Icon
+            name="Copy"
+            size={16}
+            strokeWidth={2}
+            class="transition-transform duration-300 group-hover:scale-110"
+          />
         </button>
-        <p class="min-h-5 text-xs uppercase tracking-[0.16em] text-[var(--color-lime)]" aria-live="polite" data-copy-email-status></p>
+        <p
+          class="min-h-5 text-xs tracking-[0.16em] text-[var(--color-lime)] uppercase"
+          aria-live="polite"
+          data-copy-email-status
+        >
+        </p>
 
-        <SecondaryButton href={linkedIn} icon="ExternalLink" target="_blank" rel="noreferrer" class="w-full">
+        <SecondaryButton
+          href={linkedIn}
+          icon="ExternalLink"
+          target="_blank"
+          rel="noreferrer"
+          class="w-full"
+        >
           LinkedIn
         </SecondaryButton>
 
@@ -62,7 +84,8 @@ const linkedIn = profile.contact.linkedIn.href;
     <article class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-7" data-reveal>
       <SectionLabel label="Optional mailto form" index="02" coordinate="No backend storage" />
       <p class="mt-8 text-sm leading-7 text-[var(--color-muted)]">
-        This form opens your email client with the message prepared. No phone number, home address, or referee information is collected here.
+        This form opens your email client with the message prepared. No phone number, home address,
+        or referee information is collected here.
       </p>
 
       <form
@@ -76,7 +99,7 @@ const linkedIn = profile.contact.linkedIn.href;
         <div class="grid gap-2">
           <label class="coordinate-label" for="contact-name">Your name</label>
           <input
-            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] transition-colors outline-none focus:border-[var(--color-lime)]"
             id="contact-name"
             name="name"
             autocomplete="name"
@@ -87,7 +110,7 @@ const linkedIn = profile.contact.linkedIn.href;
         <div class="grid gap-2">
           <label class="coordinate-label" for="contact-email">Your email</label>
           <input
-            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] transition-colors outline-none focus:border-[var(--color-lime)]"
             id="contact-email"
             name="email"
             type="email"
@@ -99,7 +122,7 @@ const linkedIn = profile.contact.linkedIn.href;
         <div class="grid gap-2">
           <label class="coordinate-label" for="contact-subject">Subject</label>
           <input
-            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            class="min-h-12 border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 text-[var(--color-ivory)] transition-colors outline-none focus:border-[var(--color-lime)]"
             id="contact-subject"
             name="subject"
             placeholder="Internship opportunity"
@@ -109,12 +132,11 @@ const linkedIn = profile.contact.linkedIn.href;
         <div class="grid gap-2">
           <label class="coordinate-label" for="contact-message">Message</label>
           <textarea
-            class="min-h-36 resize-y border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 py-3 text-[var(--color-ivory)] outline-none transition-colors focus:border-[var(--color-lime)]"
+            class="min-h-36 resize-y border border-[var(--color-border)] bg-[var(--color-obsidian)] px-4 py-3 text-[var(--color-ivory)] transition-colors outline-none focus:border-[var(--color-lime)]"
             id="contact-message"
             name="message"
             aria-describedby="contact-form-status"
-            placeholder="Write a short message..."
-          ></textarea>
+            placeholder="Write a short message..."></textarea>
         </div>
 
         <p
@@ -122,18 +144,32 @@ const linkedIn = profile.contact.linkedIn.href;
           class="min-h-5 text-sm leading-6 text-[var(--color-lime)]"
           aria-live="polite"
           data-mailto-status
-        ></p>
+        >
+        </p>
 
         <button
           type="submit"
-          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] bg-[var(--color-lime)] px-5 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-obsidian)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_2rem_color-mix(in_srgb,var(--color-lime)_34%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
+          class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-[var(--radius-sm)] bg-[var(--color-lime)] px-5 text-sm font-semibold tracking-[0.16em] text-[var(--color-obsidian)] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_2rem_color-mix(in_srgb,var(--color-lime)_34%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-lime)]"
           data-magnetic
         >
           Prepare Email
-          <Icon name="Send" size={16} strokeWidth={2} class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <Icon
+            name="Send"
+            size={16}
+            strokeWidth={2}
+            class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </button>
       </form>
     </article>
+  </div>
+
+  <div class="mt-14" data-reveal>
+    <SignatureScrollReveal
+      placement="contact"
+      signoff={true}
+      className="signature-scroll--inline"
+    />
   </div>
 </section>
 
@@ -169,7 +205,8 @@ const linkedIn = profile.contact.linkedIn.href;
     const data = new FormData(event.currentTarget);
     const name = String(data.get('name') ?? '').trim();
     const senderEmail = String(data.get('email') ?? '').trim();
-    const subject = String(data.get('subject') ?? 'Portfolio contact').trim() || 'Portfolio contact';
+    const subject =
+      String(data.get('subject') ?? 'Portfolio contact').trim() || 'Portfolio contact';
     const message = String(data.get('message') ?? '').trim();
     const recipient = event.currentTarget.getAttribute('action')?.replace('mailto:', '') ?? '';
 
@@ -185,7 +222,12 @@ const linkedIn = profile.contact.linkedIn.href;
       mailtoStatus.textContent = 'Opening your email client.';
     }
 
-    const body = [`Name: ${name || 'Not provided'}`, `Email: ${senderEmail || 'Not provided'}`, '', message]
+    const body = [
+      `Name: ${name || 'Not provided'}`,
+      `Email: ${senderEmail || 'Not provided'}`,
+      '',
+      message,
+    ]
       .join('\n')
       .trim();
 

@@ -4,11 +4,13 @@ import { projectFilters, projects } from '../../content/projects';
 import PremiumLink from '../ui/PremiumLink.astro';
 import ProjectIndexLabel from '../ui/ProjectIndexLabel.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
+import SignatureScrollReveal from '../ui/SignatureScrollReveal.astro';
 import TechnicalDivider from '../ui/TechnicalDivider.astro';
 import ProjectVisualPlaceholder from './ProjectVisualPlaceholder.astro';
 ---
 
-<section class="precision-container py-32">
+<section class="signature-section precision-container py-32" data-signature-section>
+  <SignatureScrollReveal placement="projects" />
   <SectionHeading
     eyebrow={pages.projects.eyebrow}
     index="03"
@@ -17,7 +19,11 @@ import ProjectVisualPlaceholder from './ProjectVisualPlaceholder.astro';
     coordinate="PROJECT INDEX"
   />
 
-  <TechnicalDivider label="Project Filters" coordinate={`${projects.length} Records`} class="mt-12" />
+  <TechnicalDivider
+    label="Project Filters"
+    coordinate={`${projects.length} Records`}
+    class="mt-12"
+  />
 
   <div class="technical-card p-4 md:p-5" data-project-system data-reveal="up">
     <div class="flex flex-wrap gap-2" aria-label="Filter projects">
@@ -53,19 +59,26 @@ import ProjectVisualPlaceholder from './ProjectVisualPlaceholder.astro';
             <div class="precision-grid gap-y-7">
               <div class="col-span-4 md:col-span-3 lg:col-span-3">
                 <ProjectIndexLabel index={index} status={project.status} />
-                <ProjectVisualPlaceholder label={project.visualLabel} index={projectIndex} class="mt-7" />
+                <ProjectVisualPlaceholder
+                  label={project.visualLabel}
+                  index={projectIndex}
+                  class="mt-7"
+                />
               </div>
 
               <div class="col-span-4 md:col-span-5 lg:col-span-5">
                 <p class="coordinate-label">{project.category}</p>
-                <h2 class="project-card__title mt-4 text-3xl font-semibold leading-tight text-[var(--color-ivory)] md:text-5xl" data-title-mask>
+                <h2
+                  class="project-card__title mt-4 text-3xl leading-tight font-semibold text-[var(--color-ivory)] md:text-5xl"
+                  data-title-mask
+                >
                   <span>{project.title}</span>
                 </h2>
                 <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-muted)]">
                   {project.summary}
                 </p>
                 {project.result && (
-                  <p class="mt-5 inline-flex border border-[var(--color-lime)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-lime)]">
+                  <p class="mt-5 inline-flex border border-[var(--color-lime)] px-3 py-1 text-xs font-semibold tracking-[0.16em] text-[var(--color-lime)] uppercase">
                     Result: {project.result}
                   </p>
                 )}

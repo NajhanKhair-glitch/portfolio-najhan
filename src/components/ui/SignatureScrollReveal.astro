@@ -1,0 +1,41 @@
+---
+import { site } from '../../content/site';
+import SignatureMark from './SignatureMark.astro';
+
+interface Props {
+  placement?: 'hero' | 'about' | 'projects' | 'contact' | 'case';
+  variant?: 'light' | 'lime';
+  className?: string;
+  signoff?: boolean;
+}
+
+const { placement = 'hero', variant = 'light', className = '', signoff = false } = Astro.props;
+const signatureLabelProps = signoff ? { ariaLabel: `${site.name} signature` } : {};
+---
+
+<div
+  class:list={[
+    'signature-scroll',
+    `signature-scroll--${placement}`,
+    signoff && 'signature-scroll--signoff',
+    className,
+  ]}
+  data-signature-scroll
+  data-signature-placement={placement}
+  aria-hidden={signoff ? undefined : 'true'}
+>
+  <SignatureMark
+    variant={variant}
+    animated={true}
+    className="signature-scroll__mark"
+    {...signatureLabelProps}
+  />
+  {
+    signoff && (
+      <p class="signature-scroll__caption">
+        <span>AHMAD NAJHAN BIN KHAIRMAN</span>
+        <span>DIPLOMA IN COMPUTER SCIENCE STUDENT</span>
+      </p>
+    )
+  }
+</div>

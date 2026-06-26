@@ -1,0 +1,54 @@
+---
+import { site } from '../../content/site';
+import SignatureMark from './SignatureMark.astro';
+---
+
+<div
+  class="signature-preloader"
+  aria-live="polite"
+  aria-label="Loading portfolio experience"
+  data-preloader
+>
+  <div class="signature-preloader__grid" aria-hidden="true"></div>
+  <div class="signature-preloader__topline">
+    <img src="/images/branding/monogram-an.svg" alt="" width="38" height="38" aria-hidden="true" />
+    <span>AHMAD NAJHAN</span>
+    <span>Portfolio / 2026</span>
+  </div>
+  <div class="signature-preloader__stage">
+    <div class="signature-preloader__intro">
+      <span>AN</span>
+      <p>AHMAD NAJHAN</p>
+      <p>PORTFOLIO / 2026</p>
+    </div>
+    <SignatureMark
+      variant="light"
+      animated={true}
+      className="signature-preloader__mark"
+      ariaLabel={`${site.name} signature`}
+    />
+    <p class="signature-preloader__credential">
+      <span>DIPLOMA IN COMPUTER SCIENCE</span>
+      <span>UiTM TAPAH</span>
+    </p>
+    <div class="signature-preloader__meta">
+      <p class="signature-preloader__status" data-preloader-status>INITIALISING EXPERIENCE</p>
+      <p class="signature-preloader__percent" data-preloader-percent>0%</p>
+    </div>
+    <div class="signature-preloader__bar" aria-hidden="true">
+      <span class="signature-preloader__bar-start">AN</span>
+      <span class="signature-preloader__track">
+        <span class="signature-preloader__fill" data-preloader-progress></span>
+        <span class="signature-preloader__endpoint" data-preloader-endpoint></span>
+      </span>
+    </div>
+    <div class="signature-preloader__markers" aria-hidden="true">
+      <span>00</span>
+      <span>25</span>
+      <span>50</span>
+      <span>75</span>
+      <span>100</span>
+    </div>
+  </div>
+  <p class="signature-preloader__technical">{site.name} / Digital Portfolio</p>
+</div>

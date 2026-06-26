@@ -1,0 +1,292 @@
+.signature-preloader {
+  --loader-progress: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--color-graphite) 72%, transparent),
+      transparent 34rem
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0 14%,
+      color-mix(in srgb, var(--color-lime) 5%, transparent) 14% 14.08%,
+      transparent 14.08%
+    ),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-lime) 5%, transparent), transparent 28%),
+    var(--color-obsidian);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.signature-preloader[hidden] {
+  display: none;
+}
+
+.is-loading .signature-preloader {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.signature-preloader__grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-stone) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-stone) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(circle at 50% 50%, #000, transparent 70%);
+  opacity: 0.36;
+  transform: translate3d(calc(var(--loader-progress) * -0.015), 0, 0);
+  transition: transform 420ms var(--ease-precision);
+}
+
+.signature-preloader__topline,
+.signature-preloader__technical {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: color-mix(in srgb, var(--color-stone) 62%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.signature-preloader__topline {
+  left: var(--page-padding);
+  top: 1.25rem;
+}
+
+.signature-preloader__topline img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.signature-preloader__technical {
+  bottom: 1.35rem;
+  right: var(--page-padding);
+}
+
+.signature-preloader__stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(52rem, calc(100vw - (var(--page-padding) * 2)));
+  gap: clamp(0.95rem, 2.6vw, 1.55rem);
+}
+
+.signature-preloader__intro {
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  color: var(--color-ivory);
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    opacity 360ms var(--ease-precision),
+    transform 360ms var(--ease-precision);
+}
+
+.signature-preloader__intro span {
+  display: inline-grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-lime) 64%, transparent);
+  color: var(--color-lime);
+  font-size: 0.72rem;
+}
+
+.signature-preloader__intro p {
+  margin: 0;
+  font-size: 0.68rem;
+}
+
+.signature-preloader[data-loader-stage='draw'] .signature-preloader__intro,
+.signature-preloader[data-loader-stage='archive'] .signature-preloader__intro,
+.signature-preloader[data-loader-stage='final'] .signature-preloader__intro,
+.signature-preloader[data-loader-stage='ready'] .signature-preloader__intro {
+  opacity: 0.42;
+  transform: translateY(-0.35rem);
+}
+
+.signature-preloader__mark {
+  width: min(100%, 46rem, calc(44vh * 1.379));
+  margin-inline: auto;
+}
+
+.signature-preloader__credential {
+  display: grid;
+  gap: 0.35rem;
+  margin: -0.25rem 0 0;
+  color: color-mix(in srgb, var(--color-stone) 66%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 460ms var(--ease-precision),
+    transform 460ms var(--ease-precision);
+}
+
+.signature-preloader[data-loader-stage='archive'] .signature-preloader__credential,
+.signature-preloader[data-loader-stage='final'] .signature-preloader__credential,
+.signature-preloader[data-loader-stage='ready'] .signature-preloader__credential {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature-preloader__meta {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.signature-preloader__status,
+.signature-preloader__percent {
+  margin: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.signature-preloader__status {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  transition: color 220ms var(--ease-precision);
+}
+
+.signature-preloader__percent {
+  color: var(--color-ivory);
+  font-size: clamp(1.1rem, 3vw, 1.75rem);
+  transition:
+    color 220ms var(--ease-precision),
+    text-shadow 220ms var(--ease-precision);
+}
+
+.signature-preloader[data-loader-stage='final'] .signature-preloader__percent,
+.signature-preloader[data-loader-stage='ready'] .signature-preloader__percent {
+  color: var(--color-lime);
+  text-shadow: 0 0 1.2rem color-mix(in srgb, var(--color-lime) 38%, transparent);
+}
+
+.signature-preloader__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.signature-preloader__bar-start {
+  color: var(--color-lime);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.signature-preloader__track {
+  position: relative;
+  height: 2px;
+  background: color-mix(in srgb, var(--color-stone) 16%, transparent);
+}
+
+.signature-preloader__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-lime);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--color-lime) 58%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.signature-preloader__endpoint {
+  position: absolute;
+  left: var(--loader-progress);
+  top: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--color-lime);
+  box-shadow: 0 0 1.4rem color-mix(in srgb, var(--color-lime) 76%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.signature-preloader__markers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  color: color-mix(in srgb, var(--color-stone) 52%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.signature-preloader__markers span:nth-child(1) {
+  text-align: left;
+}
+
+.signature-preloader__markers span {
+  text-align: center;
+}
+
+.signature-preloader__markers span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 42rem) {
+  .signature-preloader__topline {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .signature-preloader__topline span {
+    display: none;
+  }
+
+  .signature-preloader__technical {
+    left: 1rem;
+    right: 1rem;
+    justify-content: flex-start;
+  }
+
+  .signature-preloader__meta {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .signature-preloader__stage {
+    width: min(100%, calc(100vw - 2rem));
+  }
+
+  .signature-preloader__credential {
+    font-size: 0.6rem;
+  }
+}
+
+.reduced-motion .signature-preloader__grid {
+  opacity: 0.22;
+}

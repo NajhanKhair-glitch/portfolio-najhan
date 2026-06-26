@@ -67,12 +67,26 @@ const initProjectCardHover = (): MotionCleanup => {
     const enter = () => {
       gsap.to(visual, { scale: 1.025, y: -6, duration: 0.42, ease: 'power3.out', overwrite: true });
       gsap.to(index, { x: 8, duration: 0.38, ease: 'power3.out', overwrite: true });
-      gsap.to(tags, { y: -4, autoAlpha: 1, stagger: 0.025, duration: 0.28, ease: 'power3.out', overwrite: true });
+      gsap.to(tags, {
+        y: -4,
+        autoAlpha: 1,
+        stagger: 0.025,
+        duration: 0.28,
+        ease: 'power3.out',
+        overwrite: true,
+      });
       gsap.to(arrow, { x: 4, y: -2, duration: 0.3, ease: 'power3.out', overwrite: true });
     };
 
     const leave = () => {
-      gsap.to([visual, index, arrow], { x: 0, y: 0, scale: 1, duration: 0.5, ease: 'power3.out', overwrite: true });
+      gsap.to([visual, index, arrow], {
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 0.5,
+        ease: 'power3.out',
+        overwrite: true,
+      });
       gsap.to(tags, { y: 0, duration: 0.32, ease: 'power3.out', overwrite: true });
     };
 
@@ -105,6 +119,9 @@ const initCaseSequence = (): MotionCleanup => {
           const viewport = sequence.querySelector<HTMLElement>('[data-horizontal-viewport]');
           const track = sequence.querySelector<HTMLElement>('[data-horizontal-track]');
           const panels = sequence.querySelectorAll<HTMLElement>('[data-story-panel]');
+          const activeLabel = sequence.querySelector<HTMLElement>('[data-case-active-label]');
+          const stageFill = sequence.querySelector<HTMLElement>('[data-case-stage-fill]');
+          const stageMarkers = sequence.querySelectorAll<HTMLElement>('[data-case-stage-marker]');
 
           if (!viewport || !track || panels.length === 0) {
             return;
@@ -117,7 +134,51 @@ const initCaseSequence = (): MotionCleanup => {
           progress.setAttribute('aria-hidden', 'true');
           sequence.append(progress);
 
-          const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 96);
+          const getDistance = () => {
+            const viewportWidth = viewport.clientWidth || window.innerWidth;
+            const lastPanel = panels[panels.length - 1];
+
+            if (!lastPanel) {
+              return 0;
+            }
+
+            const centeredPanelOffset = (viewportWidth - lastPanel.offsetWidth) / 2;
+            return Math.max(0, lastPanel.offsetLeft - centeredPanelOffset);
+          };
+
+          const getScrollLength = () => Math.max(getDistance() * 1.85, window.innerHeight * 1.6);
+
+          const updateActivePanel = (progressValue: number) => {
+            const activeIndex = Math.min(
+              panels.length - 1,
+              Math.max(0, Math.round(progressValue * (panels.length - 1))),
+            );
+
+            panels.forEach((panel, index) => {
+              panel.classList.toggle('is-active', index === activeIndex);
+            });
+
+            stageMarkers.forEach((marker, index) => {
+              marker.classList.toggle('is-active', index === activeIndex);
+              marker.classList.toggle('is-past', index < activeIndex);
+            });
+
+            if (activeLabel) {
+              const activePanel = panels[activeIndex];
+              const label =
+                activePanel?.dataset.storyLabel ?? String(activeIndex + 1).padStart(2, '0');
+              const title = activePanel?.dataset.storyTitle ?? '';
+              activeLabel.textContent = `${label} / ${title}`;
+            }
+
+            if (stageFill) {
+              stageFill.style.transform = `scaleX(${progressValue})`;
+            }
+
+            sequence.style.setProperty('--case-active-index', String(activeIndex + 1));
+          };
+
+          updateActivePanel(0);
 
           gsap.to(track, {
             x: () => -getDistance(),
@@ -125,12 +186,18 @@ const initCaseSequence = (): MotionCleanup => {
             scrollTrigger: {
               trigger: sequence,
               start: 'top top',
-              end: () => `+=${getDistance()}`,
-              scrub: 0.72,
-              pin: viewport,
+              end: () => `+=${getScrollLength()}`,
+              scrub: 1.35,
+              pin: sequence,
+              anticipatePin: 1,
               invalidateOnRefresh: true,
+              onEnter: () => gsap.set(progress, { autoAlpha: 1 }),
+              onEnterBack: () => gsap.set(progress, { autoAlpha: 1 }),
+              onLeave: () => gsap.set(progress, { autoAlpha: 0 }),
+              onLeaveBack: () => gsap.set(progress, { autoAlpha: 0 }),
               onUpdate: (self) => {
                 progress.style.transform = `scaleX(${self.progress})`;
+                updateActivePanel(self.progress);
               },
             },
           });
@@ -141,8 +208,8 @@ const initCaseSequence = (): MotionCleanup => {
             scrollTrigger: {
               trigger: sequence,
               start: 'top top',
-              end: () => `+=${getDistance()}`,
-              scrub: 0.9,
+              end: () => `+=${getScrollLength()}`,
+              scrub: 1.55,
             },
           });
 
@@ -152,8 +219,8 @@ const initCaseSequence = (): MotionCleanup => {
             scrollTrigger: {
               trigger: sequence,
               start: 'top top',
-              end: () => `+=${getDistance()}`,
-              scrub: 1,
+              end: () => `+=${getScrollLength()}`,
+              scrub: 1.65,
             },
           });
         });
@@ -228,7 +295,12 @@ const initRoadmapMotion = (): MotionCleanup => {
 };
 
 export const initProjectStory = (): MotionCleanup => {
-  const cleanup = [initProjectFilters(), initProjectCardHover(), initCaseSequence(), initRoadmapMotion()];
+  const cleanup = [
+    initProjectFilters(),
+    initProjectCardHover(),
+    initCaseSequence(),
+    initRoadmapMotion(),
+  ];
 
   return () => cleanup.forEach((dispose) => dispose());
 };

@@ -17,6 +17,9 @@ export type SequenceItem = {
   title: string;
   label: string;
   body: string;
+  signal: string;
+  meta: string;
+  details: string[];
 };
 
 export type ScreenshotPlaceholder = {
@@ -170,9 +173,7 @@ export const projects: Project[] = [
         },
         {
           title: 'Tech Stack',
-          body: [
-            'The verified stack was Tailwind CSS, PHP, MySQL, HTML, CSS, and JavaScript.',
-          ],
+          body: ['The verified stack was Tailwind CSS, PHP, MySQL, HTML, CSS, and JavaScript.'],
         },
       ],
       sequence: [
@@ -180,26 +181,49 @@ export const projects: Project[] = [
           title: 'Challenge',
           label: '01',
           body: 'A 24-hour hackathon window required a focused scope and fast decisions.',
+          signal: '24H',
+          meta: 'Scope control',
+          details: [
+            'Focused ticket order flow',
+            'Fast planning decisions',
+            'Achievable feature set',
+          ],
         },
         {
           title: 'Design',
           label: '02',
           body: 'The interface emphasized event details, order clarity, and responsive structure.',
+          signal: 'UI',
+          meta: 'Interface hierarchy',
+          details: ['Event details first', 'Order summary checkpoint', 'Responsive structure'],
         },
         {
           title: 'Development',
           label: '03',
           body: 'The team connected front-end input with PHP processing and MySQL storage.',
+          signal: 'PHP',
+          meta: 'End-to-end form flow',
+          details: [
+            'Form submission handling',
+            'Total price calculation',
+            'Customer order storage',
+          ],
         },
         {
           title: 'Technology',
           label: '04',
           body: 'Tailwind CSS, PHP, MySQL, HTML, CSS, and JavaScript formed the build stack.',
+          signal: 'SQL',
+          meta: 'Verified stack',
+          details: ['Tailwind CSS interface', 'PHP processing logic', 'MySQL database interaction'],
         },
         {
           title: 'Result',
           label: '05',
           body: 'The project earned 3rd Place Winner recognition at DevCon 2024.',
+          signal: '3RD',
+          meta: 'Hackathon recognition',
+          details: ['3rd Place Winner', 'Working project scope', 'Future roadmap identified'],
         },
       ],
       screenshots: [
@@ -276,6 +300,12 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectFilters = ['All', 'Completed', 'In Development', 'Concept', 'Hackathon'] as const;
+export const projectFilters = [
+  'All',
+  'Completed',
+  'In Development',
+  'Concept',
+  'Hackathon',
+] as const;
 export const featuredProjects = projects.filter((project) => project.featured);
 export const futureProjects = projects.filter((project) => project.status !== 'Completed');

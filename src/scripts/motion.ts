@@ -3,10 +3,13 @@ import { canUseMotion, revealInstantly, setMotionReady } from './motion-settings
 import { refreshScrollTriggers, registerGsap, withScrollMatchMedia } from './gsap';
 import { initCursor } from './cursor';
 import { initMagnetic } from './magnetic';
+import { initPremiumMenu } from './menu';
 import { initPageTransition } from './page-transition';
 import { initParallax } from './parallax';
+import { initPreloader } from './preloader';
 import { initProjectStory } from './project-story';
 import { initScrollReveal } from './scroll-reveal';
+import { initSignatureScroll } from './signature-scroll';
 import { initSkillsMotion } from './skills-motion';
 import { initSmoothScroll } from './smooth-scroll';
 
@@ -41,51 +44,55 @@ const initHeroMotion = (): MotionCleanup => {
     const heroCtas = document.querySelector<HTMLElement>('[data-hero-ctas]');
     const scrollCue = document.querySelector<HTMLElement>('[data-scroll-cue]');
 
-    if (hero) {
-      gsap.fromTo(
-        hero,
-        { autoAlpha: 0 },
-        { autoAlpha: 1, duration: 0.6, ease: 'power2.out' },
-      );
-    }
-
-    if (lines && lines.length > 0) {
-      gsap.to(lines, {
-        y: 0,
-        duration: 1,
-        ease: 'power4.out',
-        stagger: 0.12,
-        delay: 0.12,
-        onComplete: () => heading?.classList.add('is-visible'),
-      });
-    }
-
-    signalLines.forEach((line) => {
-      gsap.to(line, {
-        scaleX: 1,
-        duration: 0.88,
-        ease: 'power3.out',
-        delay: 0.42,
-      });
-    });
-
     const heroIntroTargets = [heroSupporting, heroCtas, scrollCue].filter(
       (element): element is HTMLElement => element instanceof HTMLElement,
     );
 
-    if (heroIntroTargets.length > 0) {
-      gsap.fromTo(
-        heroIntroTargets,
-        { autoAlpha: 0, y: 18 },
-        {
-          autoAlpha: 1,
+    const playHeroIntro = () => {
+      if (hero) {
+        gsap.fromTo(hero, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'power2.out' });
+      }
+
+      if (lines && lines.length > 0) {
+        gsap.to(lines, {
           y: 0,
-          duration: 0.72,
+          duration: 1,
+          ease: 'power4.out',
+          stagger: 0.12,
+          delay: 0.08,
+          onComplete: () => heading?.classList.add('is-visible'),
+        });
+      }
+
+      signalLines.forEach((line) => {
+        gsap.to(line, {
+          scaleX: 1,
+          duration: 0.88,
           ease: 'power3.out',
-          stagger: 0.1,
-          delay: 0.5,
-        },
-      );
+          delay: 0.36,
+        });
+      });
+
+      if (heroIntroTargets.length > 0) {
+        gsap.fromTo(
+          heroIntroTargets,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            ease: 'power3.out',
+            stagger: 0.1,
+            delay: 0.44,
+          },
+        );
+      }
+    };
+
+    if (document.documentElement.classList.contains('is-loading')) {
+      document.addEventListener('najhan:preloader:complete', playHeroIntro, { once: true });
+    } else {
+      playHeroIntro();
     }
 
     if (hero && heading) {
@@ -134,10 +141,13 @@ export const initPageMotion = () => {
   setMotionReady();
 
   const cleanups: MotionCleanup[] = [
+    initPreloader(),
+    initPremiumMenu(),
     initPageTransition(),
     initSmoothScroll(),
     initHeroMotion(),
     initScrollReveal(),
+    initSignatureScroll(),
     initParallax(),
     initCursor(),
     initMagnetic(),

@@ -16,6 +16,9 @@ Edit `src/content/site.ts`.
 - `profile.contact.linkedIn`: public LinkedIn label and URL.
 - `profile.image.src`: public profile image path.
 - `profile.image.alt`: accessible image description.
+- `profile.portrait.enabled`: turns the About page editorial portrait on or off.
+- `profile.portrait.src`: optional portrait used inside the About page editorial portrait panel.
+- `profile.portrait.alt`: accessible description for the About page portrait.
 - `aboutPage`: biography, motivation statement, career direction, development interests, problem-solving approach, and teamwork approach.
 - `languages`: public language list for the resume page.
 - `contactPage`: contact page headline and short introduction text.
@@ -24,6 +27,17 @@ Edit `src/content/site.ts`.
 - `site.url`: production site URL used by canonical links and sitemap metadata.
 
 The current profile image file is `public/images/najhan-profile.png`. Replace that file to update the portrait without changing component code.
+
+The About page editorial portrait is configured at `profile.portrait`. The current portrait file is `public/images/portrait/ahmad-najhan.jpg`. To replace it, add a new file under `public/images/portrait/` and update `profile.portrait.src`. Supported paths include `.webp`, `.jpg`, and `.png`. If `enabled` is `false`, the About page falls back to `profile.image`.
+
+Signature and branding files live in `public/images/branding`:
+
+- `signature.svg`: dark signature for light backgrounds.
+- `signature-white.svg`: ivory signature for dark backgrounds.
+- `signature-lime.svg`: Signal Lime accent signature.
+- `monogram-an.svg`: secondary AN monogram.
+
+The reusable signature component is `src/components/ui/SignatureMark.astro`. Replace the SVG files to update static assets. The loader and scroll reveals use a lightweight line-draw overlay in the same component, then settle into the real SVG signature. If the signature image changes, update the SVG files and adjust the inline draw guide paths so the animation still follows the new mark.
 
 The resume download file should be placed at `public/documents/resume-najhan.pdf`. If the PDF is absent, the Resume page shows an elegant placeholder instead of a broken download. Add the final PDF with that exact file name to activate the download button.
 
@@ -70,7 +84,7 @@ This file imports shared profile fields from `site.ts` so education data is not 
 
 Edit `src/content/navigation.ts`.
 
-- `navigationItems`: top navigation links and labels.
+- `navigationItems`: top navigation links, labels, and premium menu descriptions.
 - `pages`: route title, eyebrow, heading, and description text.
 
 Use `pages` for route-level labels instead of hardcoding page headings in `.astro` files.

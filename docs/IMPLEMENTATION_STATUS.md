@@ -12,7 +12,7 @@
 - Content system centralized in `src/content`.
 - Verified profile, project, skill, experience, and contact data added.
 - Premium visual system created with tokens, global styles, animation styles, and reusable components.
-- Fixed responsive navigation with active route state and resume action.
+- Fixed responsive navigation with active route state, resume action, and premium full-screen menu.
 - Home page built with cinematic dark hero, grid geometry, motion, cursor, identity strip, previews, and CTA.
 - Skills page built with progress view, matrix view, category filters, accessible progress semantics, and reduced-motion fallback.
 - Projects page built with filters, premium cards, dynamic project detail template, and DevCon case study.
@@ -34,13 +34,18 @@
 - DevCon case-study horizontal pinned story upgraded with progress marker and DRAG cursor state on desktop.
 - Skills motion engine added with progress lines, count-up values, and FLIP filtering transitions.
 - Roadmap motion added with line drawing and current-stage highlight.
-- Fast page transition overlay and first-load monogram preloader added.
+- Fast page transition overlay added.
+- Extended signature-drawing preloader added with real readiness stages, 2.8s first-visit minimum duration, loading percentage, technical progress markers, session skip, reduced-motion fallback, and hero handoff.
+- Scroll-based signature reveal added for the hero-to-content transition, About introduction, Projects opening, and final contact sign-off.
+- Premium full-screen menu added with numbered routes, descriptions, focus trap, Escape close, signature/monogram identity visual panel, social links, and desktop hover motion.
+- Ahmad Najhan signature branding assets and reusable `SignatureMark` component added.
 
 ## Current Verification Commands
 
 ```sh
 npm run build
 npm run lint
+npm run test --if-present
 ```
 
 Run `npm run test` only if a test script is added.
@@ -48,6 +53,6 @@ Run `npm run test` only if a test script is added.
 ## Assets Still Needed
 
 - Final polished Open Graph image.
-- Optimized WebP or AVIF variants for the profile photo.
+- Optimized WebP or AVIF variants for the profile photo and About editorial portrait.
 - Real project screenshots for DevCon 2024 if available.
 - Real screenshots or concept visuals for future project entries once those projects mature.

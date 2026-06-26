@@ -1,6 +1,7 @@
 export type NavigationItem = {
   label: string;
   href: string;
+  description: string;
 };
 
 export type PageContent = {
@@ -11,13 +12,16 @@ export type PageContent = {
 };
 
 export const navigationItems: NavigationItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Skills', href: '/skills' },
-  { label: 'Experience', href: '/experience' },
-  { label: 'Resume', href: '/resume' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Home', href: '/', description: 'Overview and identity.' },
+  { label: 'About', href: '/about', description: 'Background, education, and direction.' },
+  { label: 'Projects', href: '/projects', description: 'Academic and personal project work.' },
+  {
+    label: 'Skills',
+    href: '/skills',
+    description: 'Current technical foundation and learning focus.',
+  },
+  { label: 'Experience', href: '/experience', description: 'Activities, roles, and achievements.' },
+  { label: 'Contact', href: '/contact', description: 'Internship, collaboration, and connection.' },
 ];
 
 export const pages = {

@@ -1,7 +1,7 @@
 export type ContactLink = {
   label: string;
   href: string;
-  kind: 'email' | 'linkedin';
+  kind: 'email' | 'linkedin' | 'github' | 'tiktok';
 };
 
 export const profile = {
@@ -33,6 +33,11 @@ export const profile = {
   ],
   image: {
     src: '/images/najhan-profile.png',
+    alt: 'Portrait of Ahmad Najhan bin Khairman',
+  },
+  portrait: {
+    enabled: true,
+    src: '/images/portrait/ahmad-najhan.jpg',
     alt: 'Portrait of Ahmad Najhan bin Khairman',
   },
 } as const;

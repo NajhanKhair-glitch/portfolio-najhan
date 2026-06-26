@@ -1,0 +1,110 @@
+---
+import { navigationItems } from '../../content/navigation';
+import { contactLinks, profile, site } from '../../content/site';
+import Icon from '../ui/Icon.astro';
+import SignatureMark from '../ui/SignatureMark.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+
+  return currentPath.startsWith(href);
+};
+
+const socialLinks = contactLinks.filter((link) =>
+  ['email', 'linkedin', 'github', 'tiktok'].includes(link.kind),
+);
+---
+
+<aside id="premium-menu" class="premium-menu" aria-hidden="true" data-premium-menu inert>
+  <div class="premium-menu__grid" aria-hidden="true"></div>
+  <div class="premium-menu__chrome">
+    <a class="premium-menu__brand" href="/" aria-label={`${site.name} home`} data-menu-home>
+      <SignatureMark
+        variant="light"
+        showMonogram={true}
+        className="premium-menu__signature"
+        ariaLabel={`${site.name} signature`}
+      />
+    </a>
+    <button
+      class="premium-menu__close"
+      type="button"
+      aria-label="Close navigation menu"
+      data-menu-close
+    >
+      <Icon name="X" size={18} />
+      <span>Close</span>
+    </button>
+  </div>
+
+  <div class="premium-menu__inner">
+    <nav class="premium-menu__nav" aria-label="Full screen navigation">
+      {
+        navigationItems.map((item, index) => (
+          <a
+            class:list={['premium-menu__link', isActive(item.href) && 'is-active']}
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            data-menu-link
+            data-cursor-label="VIEW"
+          >
+            <span class="premium-menu__number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="premium-menu__label">{item.label}</span>
+            <span class="premium-menu__description">{item.description}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <section class="premium-menu__visual" aria-label="Portfolio identity signal" data-menu-visual>
+      <div class="premium-menu__visual-grid" aria-hidden="true"></div>
+      <div class="premium-menu__identity-shell" aria-hidden="true">
+        <span class="premium-menu__coordinate premium-menu__coordinate--one">04.2105 N</span>
+        <span class="premium-menu__coordinate premium-menu__coordinate--two">101.2750 E</span>
+        <span class="premium-menu__scanline"></span>
+        <img
+          class="premium-menu__monogram"
+          src="/images/branding/monogram-an.svg"
+          alt=""
+          width="120"
+          height="120"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <SignatureMark variant="light" className="premium-menu__watermark" />
+      <div class="premium-menu__status">
+        <span>Diploma in Computer Science</span>
+        <span>UiTM Tapah</span>
+        <span>{profile.location}</span>
+      </div>
+      <div class="premium-menu__accent" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <div class="premium-menu__footer">
+    <p>AHMAD NAJHAN / DIGITAL PORTFOLIO</p>
+    <div class="premium-menu__socials" aria-label="Social links">
+      {
+        socialLinks.map((link) => (
+          <a
+            href={link.href}
+            data-menu-social
+            target={link.kind === 'email' ? undefined : '_blank'}
+            rel={link.kind === 'email' ? undefined : 'noreferrer'}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</aside>

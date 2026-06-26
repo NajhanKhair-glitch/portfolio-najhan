@@ -4,10 +4,14 @@ import { aboutPage, profile, site } from '../../content/site';
 import PrimaryButton from './PrimaryButton.astro';
 import SectionHeading from './SectionHeading.astro';
 import SectionLabel from './SectionLabel.astro';
+import SignatureScrollReveal from './SignatureScrollReveal.astro';
 import TechnicalDivider from './TechnicalDivider.astro';
+
+const aboutPortrait = profile.portrait.enabled ? profile.portrait : profile.image;
 ---
 
-<section class="precision-container py-32">
+<section class="signature-section precision-container py-32" data-signature-section>
+  <SignatureScrollReveal placement="about" />
   <SectionHeading
     eyebrow={pages.about.eyebrow}
     index="02"
@@ -26,16 +30,43 @@ import TechnicalDivider from './TechnicalDivider.astro';
       </div>
     </article>
 
+    <figure
+      class="about-portrait technical-card col-span-4 p-4 md:col-span-8 lg:col-span-5"
+      data-reveal="right"
+    >
+      <div class="about-portrait__media">
+        <img
+          src={aboutPortrait.src}
+          alt={aboutPortrait.alt}
+          width="900"
+          height="1200"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="about-portrait__grid" aria-hidden="true"></span>
+        <span class="about-portrait__accent" aria-hidden="true"></span>
+      </div>
+      <figcaption class="about-portrait__caption">
+        <span>{profile.name}</span>
+        <span>{profile.education.programme}</span>
+        <span>UiTM Tapah / {profile.location}</span>
+      </figcaption>
+    </figure>
+
     <aside class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-5" data-reveal>
       <SectionLabel label="Education" index="02" coordinate="Academic" />
       <dl class="mt-8 grid gap-5">
         <div>
           <dt class="coordinate-label">Programme</dt>
-          <dd class="mt-2 text-xl font-semibold text-[var(--color-ivory)]">{profile.education.programme}</dd>
+          <dd class="mt-2 text-xl font-semibold text-[var(--color-ivory)]">
+            {profile.education.programme}
+          </dd>
         </div>
         <div>
           <dt class="coordinate-label">Institution</dt>
-          <dd class="mt-2 text-sm leading-6 text-[var(--color-stone)]">{profile.education.institution}</dd>
+          <dd class="mt-2 text-sm leading-6 text-[var(--color-stone)]">
+            {profile.education.institution}
+          </dd>
         </div>
         <div class="grid gap-5 sm:grid-cols-2">
           <div>
@@ -44,7 +75,9 @@ import TechnicalDivider from './TechnicalDivider.astro';
           </div>
           <div>
             <dt class="coordinate-label text-[var(--color-lime)]">CGPA</dt>
-            <dd class="mt-2 text-3xl font-semibold text-[var(--color-ivory)]">{profile.education.cgpa}</dd>
+            <dd class="mt-2 text-3xl font-semibold text-[var(--color-ivory)]">
+              {profile.education.cgpa}
+            </dd>
           </div>
         </div>
       </dl>
@@ -68,11 +101,13 @@ import TechnicalDivider from './TechnicalDivider.astro';
     <article class="technical-card col-span-4 p-6 md:col-span-8 lg:col-span-8" data-reveal>
       <SectionLabel label="Development Interests" index="06" coordinate="Focus Areas" />
       <div class="mt-8 flex flex-wrap gap-2">
-        {aboutPage.developmentInterests.map((interest) => (
-          <span class="border border-[var(--color-border)] px-3 py-2 text-xs text-[var(--color-stone)]">
-            {interest}
-          </span>
-        ))}
+        {
+          aboutPage.developmentInterests.map((interest) => (
+            <span class="border border-[var(--color-border)] px-3 py-2 text-xs text-[var(--color-stone)]">
+              {interest}
+            </span>
+          ))
+        }
       </div>
     </article>
 

@@ -51,11 +51,13 @@ const caseStudy = project.caseStudy;
             {project.result ?? project.status}
           </p>
           <div class="mt-6 flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <span class="border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-stone)]">
-                {item}
-              </span>
-            ))}
+            {
+              project.stack.map((item) => (
+                <span class="border border-[var(--color-border)] px-3 py-1 text-xs text-[var(--color-stone)]">
+                  {item}
+                </span>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -65,22 +67,68 @@ const caseStudy = project.caseStudy;
   {
     caseStudy ? (
       <>
-        <section class="precision-container py-20">
+        <section class="precision-container pt-16 pb-8 md:pt-20 md:pb-10">
           <TechnicalDivider label="Case Study Sequence" coordinate="Pinned / Desktop" />
         </section>
 
         <section class="case-sequence" data-horizontal-sequence data-cursor-drag>
+          <div class="case-sequence__hud" aria-hidden="true">
+            <div class="case-sequence__kicker">
+              <span>DevCon 2024</span>
+              <span>24-hour build</span>
+            </div>
+            <div class="case-sequence__headline">
+              <p>Ticket Selling System</p>
+              <span data-case-active-label>01 / Challenge</span>
+            </div>
+            <div class="case-sequence__stage-rail">
+              <span class="case-sequence__stage-fill" data-case-stage-fill />
+              {caseStudy.sequence.map((item, index) => (
+                <span
+                  class:list={['case-sequence__stage-marker', index === 0 && 'is-active']}
+                  data-case-stage-marker
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <span>{item.title}</span>
+                </span>
+              ))}
+            </div>
+          </div>
           <div class="case-sequence__viewport" data-horizontal-viewport>
             <div class="case-sequence__track" data-horizontal-track>
               {caseStudy.sequence.map((item, index) => (
-                <article class="case-sequence__panel technical-card" data-story-panel data-reveal="up">
+                <article
+                  class="case-sequence__panel technical-card"
+                  data-story-panel
+                  data-reveal="up"
+                  data-story-label={item.label}
+                  data-story-title={item.title}
+                >
                   <div class="case-sequence__visual" data-story-visual aria-hidden="true">
                     <span>{String(index + 1).padStart(2, '0')}</span>
                   </div>
                   <div data-story-body>
-                    <p class="mono-label text-xs text-[var(--color-lime)]">{item.label}</p>
-                    <h2 class="mt-6 text-5xl font-semibold text-[var(--color-ivory)]">{item.title}</h2>
-                    <p class="mt-6 max-w-md text-base leading-8 text-[var(--color-muted)]">{item.body}</p>
+                    <div class="case-sequence__panel-top">
+                      <p class="mono-label text-xs text-[var(--color-lime)]">{item.label}</p>
+                      <span>{item.meta}</span>
+                    </div>
+                    <h2 class="mt-6 text-5xl font-semibold text-[var(--color-ivory)]">
+                      {item.title}
+                    </h2>
+                    <p class="mt-6 max-w-md text-base leading-8 text-[var(--color-muted)]">
+                      {item.body}
+                    </p>
+                    <ul class="case-sequence__details" aria-label={`${item.title} case details`}>
+                      {item.details.map((detail) => (
+                        <li>{detail}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="case-sequence__schematic" aria-hidden="true">
+                    <span>{item.signal}</span>
+                    <i />
+                    <i />
+                    <i />
                   </div>
                 </article>
               ))}
@@ -99,7 +147,10 @@ const caseStudy = project.caseStudy;
                     </p>
                   </div>
                   <div class="col-span-4 md:col-span-6 lg:col-span-10">
-                    <h2 class="text-3xl font-semibold leading-tight text-[var(--color-ivory)] md:text-5xl" data-title-mask>
+                    <h2
+                      class="text-3xl leading-tight font-semibold text-[var(--color-ivory)] md:text-5xl"
+                      data-title-mask
+                    >
                       <span>{section.title}</span>
                     </h2>
                     <div class="mt-6 grid gap-4 text-base leading-8 text-[var(--color-muted)]">
@@ -123,7 +174,9 @@ const caseStudy = project.caseStudy;
                   label={screenshot.title}
                   index={String(index + 1).padStart(2, '0')}
                 />
-                <p class="mt-4 text-sm leading-6 text-[var(--color-muted)]">{screenshot.description}</p>
+                <p class="mt-4 text-sm leading-6 text-[var(--color-muted)]">
+                  {screenshot.description}
+                </p>
               </article>
             ))}
           </div>
@@ -131,7 +184,10 @@ const caseStudy = project.caseStudy;
 
         <section class="precision-container py-20">
           <div class="precision-grid gap-y-5">
-            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+            <article
+              class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3"
+              data-reveal="up"
+            >
               <SectionLabel label="Challenges" index="15" coordinate="Constraints" />
               <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
                 {caseStudy.challenges.map((item) => (
@@ -139,7 +195,10 @@ const caseStudy = project.caseStudy;
                 ))}
               </ul>
             </article>
-            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+            <article
+              class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3"
+              data-reveal="up"
+            >
               <SectionLabel label="Lessons Learned" index="16" coordinate="Learning" />
               <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
                 {caseStudy.lessons.map((item) => (
@@ -147,7 +206,10 @@ const caseStudy = project.caseStudy;
                 ))}
               </ul>
             </article>
-            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up">
+            <article
+              class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3"
+              data-reveal="up"
+            >
               <SectionLabel label="Team Collaboration" index="17" coordinate="Team" />
               <ul class="mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
                 {caseStudy.collaboration.map((item) => (
@@ -155,9 +217,16 @@ const caseStudy = project.caseStudy;
                 ))}
               </ul>
             </article>
-            <article class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3" data-reveal="up" data-roadmap-section>
+            <article
+              class="technical-card col-span-4 p-6 md:col-span-4 lg:col-span-3"
+              data-reveal="up"
+              data-roadmap-section
+            >
               <SectionLabel label="Future Roadmap" index="19" coordinate="Next" />
-              <ul class="roadmap-motion-list mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]" data-roadmap-list>
+              <ul
+                class="roadmap-motion-list mt-6 grid gap-3 text-sm leading-6 text-[var(--color-muted)]"
+                data-roadmap-list
+              >
                 {caseStudy.roadmap.map((item) => (
                   <li data-roadmap-stage>{item}</li>
                 ))}
@@ -171,7 +240,9 @@ const caseStudy = project.caseStudy;
         <div class="technical-card p-6 md:p-8" data-reveal="up">
           <SectionLabel label="Project Brief" index="02" coordinate={project.status} />
           <h2 class="mt-8 text-4xl font-semibold text-[var(--color-ivory)]">Future Project Card</h2>
-          <p class="mt-5 max-w-3xl text-base leading-8 text-[var(--color-muted)]">{project.summary}</p>
+          <p class="mt-5 max-w-3xl text-base leading-8 text-[var(--color-muted)]">
+            {project.summary}
+          </p>
           <ul class="mt-8 grid gap-3 text-sm leading-6 text-[var(--color-muted)]">
             {project.scope.map((item) => (
               <li>{item}</li>

@@ -2,7 +2,8 @@
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import MotionInit from '../components/motion/MotionInit.astro';
-import ScrollProgressIndicator from '../components/ui/ScrollProgressIndicator.astro';
+import MenuOverlay from '../components/navigation/MenuOverlay.astro';
+import Preloader from '../components/ui/Preloader.astro';
 import { profile, site } from '../content/site';
 import '../styles/global.css';
 
@@ -73,52 +74,67 @@ const jsonLd = JSON.stringify([
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={`${site.name} portfolio preview`} />
     <title>{pageTitle}</title>
-    <script type="application/ld+json" is:inline set:html={jsonLd}></script>
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
     <script is:inline>
       document.documentElement.classList.add('js');
 
       const isReducedMotionOverride =
-        location.hostname === 'localhost' && new URLSearchParams(location.search).get('motion') === 'reduce';
+        location.hostname === 'localhost' &&
+        new URLSearchParams(location.search).get('motion') === 'reduce';
+      const forceSignatureLoader =
+        location.hostname === 'localhost' &&
+        new URLSearchParams(location.search).get('loader') === 'fresh';
 
-      if (isReducedMotionOverride || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const hasSeenSignatureLoader = (() => {
+        try {
+          return (
+            !forceSignatureLoader &&
+            window.sessionStorage.getItem('najhan-signature-loader-seen') === 'true'
+          );
+        } catch {
+          return true;
+        }
+      })();
+
+      if (
+        isReducedMotionOverride ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         document.documentElement.classList.add('reduced-motion');
+
+        if (!hasSeenSignatureLoader) {
+          document.documentElement.classList.add('is-loading');
+        } else {
+          document.documentElement.classList.add('signature-loader-seen');
+        }
       } else {
-        document.documentElement.classList.add('is-loading', 'motion-enabled');
+        document.documentElement.classList.add('motion-enabled');
+
+        if (!hasSeenSignatureLoader) {
+          document.documentElement.classList.add('is-loading');
+        } else {
+          document.documentElement.classList.add('signature-loader-seen');
+        }
       }
+
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('is-loading');
+      }, 5200);
     </script>
   </head>
   <body>
-    <div class="page-loader" aria-hidden="true" data-page-loader>
-      <div class="page-loader__frame">
-        <p class="page-loader__mono">AN</p>
-        <span class="page-loader__line">
-          <span data-loader-line></span>
-        </span>
-        <p class="page-loader__coord">MY / 03.60 / UI</p>
-      </div>
-    </div>
+    <Preloader />
     <div class="page-transition" aria-hidden="true" hidden data-page-transition>
       <span></span>
     </div>
-    <ScrollProgressIndicator />
     <div id="cursor-root" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader currentPath={Astro.url.pathname} />
+    <MenuOverlay currentPath={Astro.url.pathname} />
     <main id="main-content" class="site-main">
       <slot />
     </main>
     <SiteFooter />
     <MotionInit />
-    <script is:inline>
-      window.addEventListener(
-        'load',
-        () => {
-          window.setTimeout(() => {
-            document.documentElement.classList.remove('is-loading');
-          }, 1800);
-        },
-        { once: true },
-      );
-    </script>
   </body>
 </html>

@@ -1,8 +1,9 @@
 ---
 import { navigationItems } from '../../content/navigation';
 import { site } from '../../content/site';
-import Icon from '../ui/Icon.astro';
+import MenuButton from '../navigation/MenuButton.astro';
 import PrimaryButton from '../ui/PrimaryButton.astro';
+import SignatureMark from '../ui/SignatureMark.astro';
 
 interface Props {
   currentPath: string;
@@ -20,23 +21,27 @@ const isActive = (href: string) => {
 ---
 
 <header class="site-header" data-site-header>
-  <div class="precision-container flex min-h-[var(--header-height)] items-center justify-between gap-5">
+  <div
+    class="precision-container flex min-h-[var(--header-height)] items-center justify-between gap-5"
+  >
     <a
-      class="group flex items-center gap-3 text-[var(--color-ivory)]"
+      class="site-header__brand group flex items-center gap-3 text-[var(--color-ivory)]"
       href="/"
       aria-label={`${site.name} home`}
     >
-      <span class="relative grid size-10 place-items-center border border-[var(--color-border-strong)] bg-[color-mix(in_srgb,var(--color-obsidian)_72%,transparent)]">
-        <span class="absolute inset-x-2 top-1/2 h-px origin-left bg-[var(--color-lime)]"></span>
-        <span class="mono-label text-[0.65rem] text-[var(--color-lime)]">{site.shortName.slice(0, 2)}</span>
-      </span>
+      <SignatureMark
+        variant="light"
+        showMonogram={true}
+        className="site-header__brand-signature"
+        ariaLabel={`${site.name} signature`}
+      />
       <span class="hidden sm:block">
         <span class="mono-label block text-[0.65rem] text-[var(--color-muted)]">Portfolio</span>
         <span class="block text-sm font-semibold">{site.shortName}</span>
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+    <nav class="hidden items-center gap-1 xl:flex" aria-label="Primary navigation">
       {
         navigationItems.map((item) => (
           <a
@@ -61,97 +66,16 @@ const isActive = (href: string) => {
 
     <div class="hidden items-center gap-4 lg:flex">
       <span class="coordinate-label">MY / 2026</span>
-      <PrimaryButton href={site.resumePath} download icon="Download" class="min-h-10 px-4 text-[0.68rem]">
+      <PrimaryButton
+        href={site.resumePath}
+        download
+        icon="Download"
+        class="min-h-10 px-4 text-[0.68rem]"
+      >
         Resume
       </PrimaryButton>
     </div>
 
-    <button
-      class="inline-flex size-11 items-center justify-center border border-[var(--color-border-strong)] text-[var(--color-ivory)] transition-colors hover:border-[var(--color-lime)] hover:text-[var(--color-lime)] lg:hidden"
-      type="button"
-      aria-label="Toggle navigation menu"
-      aria-controls="mobile-menu"
-      aria-expanded="false"
-      data-nav-toggle
-    >
-      <Icon name="Menu" size={20} />
-    </button>
-  </div>
-
-  <div
-    id="mobile-menu"
-    class="site-header__mobile border-t border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-obsidian)_94%,transparent)] lg:hidden"
-    data-mobile-menu
-    inert
-  >
-    <div class="precision-container grid gap-3 py-5">
-      {
-        navigationItems.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'flex items-center justify-between border-b border-[var(--color-border)] py-3 text-base text-[var(--color-muted)]',
-              isActive(item.href) && 'text-[var(--color-lime)]',
-            ]}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-          >
-            {item.label}
-            {isActive(item.href) && <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-lime)]" />}
-          </a>
-        ))
-      }
-      <PrimaryButton href={site.resumePath} download icon="Download" class="mt-3 w-full">
-        Download Resume
-      </PrimaryButton>
-    </div>
+    <MenuButton />
   </div>
 </header>
-
-<script>
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-  const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
-
-  const setHeaderState = () => {
-    if (!header) {
-      return;
-    }
-
-    header.dataset.scrolled = String(window.scrollY > 12);
-  };
-
-  const setMenuState = (isOpen: boolean) => {
-    if (!header || !toggle || !mobileMenu) {
-      return;
-    }
-
-    header.dataset.menuOpen = String(isOpen);
-    toggle.setAttribute('aria-expanded', String(isOpen));
-
-    if (isOpen) {
-      mobileMenu.removeAttribute('inert');
-      return;
-    }
-
-    mobileMenu.setAttribute('inert', '');
-  };
-
-  setHeaderState();
-  window.addEventListener('scroll', setHeaderState, { passive: true });
-
-  toggle?.addEventListener('click', () => {
-    const isOpen = header?.dataset.menuOpen === 'true';
-    setMenuState(!isOpen);
-  });
-
-  mobileMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenuState(false));
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      setMenuState(false);
-      toggle?.focus();
-    }
-  });
-</script>

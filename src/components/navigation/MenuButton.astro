@@ -1,0 +1,19 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<button
+  class="menu-button"
+  type="button"
+  aria-label="Open navigation menu"
+  aria-controls="premium-menu"
+  aria-expanded="false"
+  data-menu-toggle
+  data-magnetic
+  data-cursor-label="OPEN"
+>
+  <span class="menu-button__label" data-magnetic-label>Menu</span>
+  <span class="menu-button__icon" aria-hidden="true">
+    <Icon name="Menu" size={18} />
+  </span>
+</button>
